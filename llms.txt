@@ -1,6 +1,6 @@
 # Bhasura Suseen Gunawardhana
 
-> I study interactive computer graphics and AI-assisted animation at Texas A&M University. My work explores how AI can translate human intent into motion and how film crews can collaborate in mixed reality for virtual production.
+> I study interactive computer graphics and AI-assisted animation at Texas A&M University. I explore human intent and motion in virtual and physical agents, multimodal XR interaction, and collaboration in virtual production.
 
 ## Research
 
@@ -8,6 +8,7 @@
 - [CV](https://bhasurasuseen.github.io/cv/)
 - [Google Scholar](https://scholar.google.com/citations?user=5FgRyXcAAAAJ)
 - [Toward User-Aware Interactive Virtual Agents: Generative Multi-Modal Agent Behaviors in VR](https://doi.org/10.1109/ISMAR62088.2024.00123) — Bhasura S. Gunawardhana, Yunxiang Zhang, Qi Sun, Zhigang Deng. IEEE ISMAR 2024. [PDF](https://graphics.cs.uh.edu/wp-content/papers/2024/2024-ISMAR-AgentBehaviorGeneration.pdf)
+- [Simulation of Climbing Plants with Twining Behaviour](https://dl.ucsc.cmb.ac.lk/jspui/handle/123456789/4193) — K. M. Bhasura Suseen Gunawardhana. BSc (Hons) thesis, University of Colombo School of Computing, January 2019. [PDF](https://dl.ucsc.cmb.ac.lk/jspui/bitstream/123456789/4193/1/2014CS042.pdf)
 
 ## Projects
 

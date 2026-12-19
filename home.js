@@ -15,78 +15,67 @@ function currentSection() {
     else link.removeAttribute('aria-current');
   });
 }
-const years=[...document.querySelectorAll('.year')];
-const leaves=[...document.querySelectorAll('.leaf')];
-const activeYear=year=>category.value==='All'||year.querySelector('.leaf:not([hidden])');
-
-function destinations(){
-  const max=rail.scrollWidth-rail.clientWidth;
-  const stop=years.map((year,index)=>activeYear(year)?Math.min(max,index*year.getBoundingClientRect().width):null)
-    .filter(x=>x!==null);
-  return [stop.findLast(x=>x<rail.scrollLeft-2),stop.find(x=>x>rail.scrollLeft+2)];
-}
+const track=rail.querySelector('ol');
+const events=[...track.children];
+let visible=[];
 function limits(){
-  const [left,right]=destinations();
-  rail.classList.toggle('at-end',rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2);
-  prev.disabled=left===undefined;
-  next.disabled=right===undefined;
+  const max=rail.scrollWidth-rail.clientWidth;
+  prev.disabled=rail.scrollLeft<=1;
+  next.disabled=rail.scrollLeft>=max-1;
+  rail.classList.toggle('at-end',next.disabled);
+}
+// Place the two branches independently while maintaining one reading order.
+// Neighbouring events on opposite sides need only clear each other's stems.
+function pack(){
+  const edge={top:0,bottom:0};
+  let cursor=0;
+  visible=events.filter(item=>!item.hidden);
+  const widths=visible.map(item=>item.offsetWidth);
+  visible.forEach((item,i)=>{
+    const side=item.classList.contains('top')?'top':'bottom';
+    const x=Math.max(cursor,edge[side]);
+    item.style.left=x+'px';
+    edge[side]=x+widths[i]+22;
+    cursor=x+60;
+  });
+  track.classList.add('packed');
+  track.style.width=Math.max(0,Math.max(edge.top,edge.bottom)-14)+'px';
+  track.style.setProperty('--line-end',Math.max(0,cursor-38)+'px');
+  limits();
+}
+function filterTimeline(){
+  for(const item of events) item.hidden=category.value!=='All'&&!item.dataset.kind.split(' ').includes(category.value);
+  rail.scrollLeft=0;
+  pack();
 }
 function move(direction){
-  const left=destinations()[direction];
-  if(left!==undefined) rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});
+  const target=rail.scrollLeft+direction*rail.clientWidth*.8;
+  const positions=visible.map(el=>el.offsetLeft);
+  const left=direction>0?positions.find(x=>x>=target)??rail.scrollWidth:positions.findLast(x=>x<=target)??0;
+  rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});
 }
 $('.controls').hidden=false;
-prev.onclick=()=>move(0);
+prev.onclick=()=>move(-1);
 next.onclick=()=>move(1);
 rail.addEventListener('scroll',limits,{passive:true});
 rail.addEventListener('keydown',e=>{
-  if(e.key==='Home'||e.key==='End'){
-    e.preventDefault();
-    const end=e.key==='End';
-    if(e.target===rail) rail.scrollLeft=end?rail.scrollWidth:0;
-    else {
-      const links=rail.querySelectorAll(e.target.closest('.eras')?'.eras a':'.leaf:not([hidden]) a');
-      links[end?links.length-1:0].focus();
-    }
-    return;
-  }
-  if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
   e.preventDefault();
-  const right=e.key==='ArrowRight';
-  if(e.target===rail) return move(Number(right));
-  const selector=e.target.closest('.eras')?'.eras a':'.leaf:not([hidden]) a';
-  const links=[...rail.querySelectorAll(selector)];
-  links[links.indexOf(e.target)+(right?1:-1)]?.focus();
+  const index=visible.indexOf(e.target.closest('.event'));
+  const direction=e.key==='ArrowRight'?1:-1;
+  if(index<0&&e.key.startsWith('Arrow')) return move(direction);
+  const i=e.key==='Home'?0:e.key==='End'?visible.length-1:index+direction;
+  visible[i]?.querySelector('a').focus();
 });
-for(const leaf of leaves){
-  const detail=leaf.closest('.year').querySelector('.event-detail');
-  const link=leaf.querySelector('a');
-  function describe(){
-    detail.textContent=link.getAttribute('aria-label');
-    detail.hidden=false;
-  }
-  function clear(){detail.hidden=true;}
-  link.addEventListener('pointerenter',describe);
-  link.addEventListener('pointerleave',clear);
-  link.addEventListener('focus',describe);
-  link.addEventListener('blur',clear);
-}
-function filterYears(){
-  for(const leaf of leaves){
-    leaf.hidden=category.value!=='All'&&!leaf.dataset.kind.split(' ').includes(category.value);
-  }
-  for(const year of years) year.querySelector('.event-detail').hidden=true;
-  const index=years.findIndex(activeYear);
-  rail.scrollLeft=Math.max(0,index)*years[0].getBoundingClientRect().width;
-  limits();
-}
-category.onchange=filterYears;
-filterYears();
+category.onchange=filterTimeline;
+filterTimeline();
+document.fonts.ready.then(pack);
+new ResizeObserver(pack).observe(rail);
 
 const more=$('#more');
 more.hidden=false;
 function showNews(open) {
-  [...$('#updates').children].forEach((row,i)=>row.hidden=!open && i>=3);
+  [...$('#updates').children].forEach((row,i)=>row.hidden=!open && i>=2);
   more.setAttribute('aria-expanded',String(open));
   more.firstChild.nodeValue=open?'Show less ':'View all ';
 }
@@ -101,10 +90,10 @@ for (const button of $('.filters').children) {
   };
 }
 
-const copy=$('#copy');
+for(const copy of document.querySelectorAll('.copy')){
 copy.hidden=false;
 copy.onclick=async()=>{
-  const pre=$('pre');
+  const pre=copy.parentElement.querySelector('pre');
   try {
     await navigator.clipboard.writeText(pre.textContent);
     copy.lastElementChild.textContent='Copied';
@@ -116,6 +105,18 @@ copy.onclick=async()=>{
     copy.lastElementChild.textContent='Selected for copying';
   }
   setTimeout(()=>copy.lastElementChild.textContent='Copy BibTeX',2500);
+};
+
+}
+
+const play=$('#play');
+play.hidden=false;
+play.onclick=async()=>{
+  play.disabled=true;
+  try {
+    const game=await import('/bamboo.js?v=1');
+    game.openGame();
+  } finally {play.disabled=false;}
 };
 
 const aliases={ '#cv':'/cv/', '#technical':'#portfolio', '#projects':'#portfolio', '#papers':'#publications' };
