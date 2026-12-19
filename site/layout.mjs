@@ -52,7 +52,7 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <script type="module" src="/die.js"></script>
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=12">
+<link rel="stylesheet" href="/style.css?v=13">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
 ${home?'<script src="/home.js?v=11" defer></script>':''}

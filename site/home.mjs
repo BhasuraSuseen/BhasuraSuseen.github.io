@@ -95,7 +95,7 @@ function gallery(items) {
       </div>
     </div>
     <div class="gallery">${items.map(p=>`<a href="${p.url}" data-group="${escape(p.group)}">
-      <div class="credits"><time>${p.year}</time><div><div class="title-line"><h3>${escape(p.title)}</h3>${distinction(p.id,true)}</div>
+      <div class="credits${typeof p.year==='string'?' term':''}"><time>${p.year}</time><div><div class="title-line"><h3>${escape(p.cardTitle||p.title)}</h3>${distinction(p.id,true)}</div>
         <span>${escape(p.type)} <i>—</i> ${escape(contributions[p.id])}</span></div>
       </div>
       <div class="still"><img loading="lazy" src="/media/${p.id}.webp" width="780" height="480" alt=""></div>

@@ -36,7 +36,7 @@ function collage(id,picture,url,studies){
   </div>`;
 }
 
-export async function opening({id,title,type,year,img,video,summary,studies}){
+export async function opening({id,title,type,year,img,video,summary,studies,demos}){
   const name=escape(title);
   const image=sharp(img).rotate();
   const base=`/media/feature-${id}`;
@@ -51,18 +51,26 @@ export async function opening({id,title,type,year,img,video,summary,studies}){
   // Pick a matching scrim from a small luminance sample of the original artwork.
   const sample=await image.clone().resize(24,16,{fit:'fill'}).greyscale().raw().toBuffer();
   const light=sample.reduce((sum,v)=>sum+v,0)/sample.length>166;
-  const shape=collages[id]?'collage':video?'landscape':width/height>2?'wide':width/height<1.56?'tall':'landscape';
+  const shape=demos.length>1?'reel':demos.length?'demo':collages[id]?'collage':video?'landscape':width/height>2?'wide':width/height<1.56?'tall':'landscape';
   const play=`<span class="play-mark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg></span>`;
+  const label=demos[0]?.label;
+  const heading=demos.length?name.replace(/: (.+)$/,': <span>$1</span>'):name;
+  const strip=demos.length>1?`<div class="demo-strip" role="group" aria-label="More demonstrations">
+    ${demos.slice(1).map(d=>`<a class="watch" href="https://www.youtube.com/watch?v=${d.id}" data-player="https://www.youtube-nocookie.com/embed/${d.id}" aria-label="Play ${escape(d.label)}">
+      <img src="/assets/img/${d.poster}" alt="">${play}<span class="demo-label">${escape(d.label)}</span>
+    </a>`).join('')}
+  </div>`:'';
   return `<div class="project-head">
       <p>${year} &nbsp; / &nbsp; ${escape(type)} &nbsp; — &nbsp; ${escape(contributions[id])}</p>
       ${projectLinks(id)}
     </div>
     <div class="feature${video?' film':''}" data-shape="${shape}" data-tone="${light?'light':'dark'}">
       ${collages[id]?collage(id,picture,url,studies):`<a href="${escape(url)}" ${player?`class="watch" data-player="${escape(player)}"`:''}
-         aria-label="${player?'Play':'Open full-resolution image of'} ${name}">${picture}${player?play:''}</a>`}
+         aria-label="${player?'Play':'Open full-resolution image of'} ${label?escape(label):name}">${picture}${player?play:''}${label?`<span class="demo-label">${escape(label)}</span>`:''}</a>`}
       <div class="feature-caption">
-        <div class="title-line"><h1>${name}</h1>${distinction(id)}</div>
+        <div class="title-line"><h1>${heading}</h1>${distinction(id)}</div>
         <p class="summary">${escape(summary)}</p>
       </div>
+      ${strip}
     </div>`;
 }

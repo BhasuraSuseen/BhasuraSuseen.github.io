@@ -13,6 +13,8 @@ export const description = 'VCIM PhD student at Texas A&M researching interactiv
 // ID matches the original collection and filename (m = myprojects, t = technical).
 // Short labels keep the timeline readable on small screens.
 export const projects = [
+  ['t7', 2025, 'Editable 3D Curves from 3D Gaussian Splatting', 'Class project', 'Research', 'Drag a control point to reshape a Gaussian splat in real time.'],
+  ['t8', 2025, 'Collaborative Cinematography: Exploring Desk-Based Mixed Reality Miniatures for Early-Stage Planning in Virtual Production', 'Class project', 'Research', 'Film crews can plan camera angles, lighting, and blocking together on a shared miniature set.'],
   ['m22', 2025, 'Sixth Side', 'Virtual production', 'Film & 3D', 'I wrote and co-directed this short film teaser and helped lead the in-camera visual effects shoot on an LED stage.'],
   ['m21', 2025, 'Canvas Backpack', 'Look development', 'Film & 3D', 'A study of how wear, stitching and surface texture affect the appearance of a canvas backpack under studio lighting.'],
   ['m20', 2024, 'FrogSized', '3D animation', 'Film & 3D', 'I created this animated short from modeling through rendering and editing.'],
@@ -77,6 +79,8 @@ export const recognition = {
 export const timelineEvents = [
   ['vgsa','VGSA PhD representative','Fall 2026','bottom','Leadership','PhD representative · Visualization Graduate Student Association, Texas A&M University','/cv/#leadership','tamu'],
   ['shared','Shared VP poster','Spring 2026','top','Research','Shared mixed reality workspaces for collaboration in virtual film production',poster],
+  ['t7','Editable 3D curves','Fall 2025','bottom','Projects Research','VIZA 669 class project · Editable 3D Curves from 3D Gaussian Splatting'],
+  ['t8','Collaborative cinematography','Fall 2025','top','Projects Research','VIZA 701 class project · Desk-based mixed reality miniatures for virtual production'],
   ['vcim','Joined VCIM PhD','Fall 2025','bottom','Education','Joined the Visual Computing & Interactive Media PhD program','/cv/#education','tamu'],
   ['sic','SIC','Summer 2025','top','Work','Summer Industry Course · Unreal Engine technician and TA','/cv/#teaching-experience'],
   ['m22','Sixth Side','Spring 2025','top','Projects','Writer and co-director · Virtual production teaser'],
@@ -125,6 +129,7 @@ export const timelineEvents = [
 
 // The project grid pairs the medium with the contribution or method.
 export const contributions = {
+  t7:'VIZA 669',t8:'VIZA 701',
   m22:'Writer & co-director',m21:'Asset surfacing',m20:'Modeling & animation',
   t3:'Ray marching in VR',t4:'RetinaFace',m18:'Painting',m11:'Procreate',
   t1:'Software engineering',m4:'3D animation',m17:'Director & editor',

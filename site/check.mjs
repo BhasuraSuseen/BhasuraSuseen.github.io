@@ -72,6 +72,13 @@ const dotIds=dots.map(m=>m[1]);
 function inOrder(...ids) {
   assert.deepEqual(dotIds.filter(id=>ids.includes(id)),ids);
 }
+inOrder('shared','t7','t8','vcim');
+for(const [id,clips,figure] of [[7,['dYvGURpVhzA','t7hARhrQ5zU','SZcnO2lwDek','f9rk8xLn8Wc'],'splats-pipeline.png'],[8,['M5NGt67ElRQ'],'miniature-teaser.webp']]){
+  const project=pages.get(`/technical/${id}_technical/`);
+  assert.deepEqual([...project.matchAll(/data-player="https:\/\/www\.youtube-nocookie\.com\/embed\/([^"]+)"/g)].map(m=>m[1]),clips);
+  assert.ok(project.includes(`src="/assets/img/${figure}"`));
+  assert.ok(project.includes('Fall 2025') && project.includes('Class project') && project.includes('class="team"'));
+}
 inOrder('m22','m21','lab','m20');
 inOrder('msc','ta','t3','t4','uh');
 const awardIds=dots.filter(m=>m[2].includes('Awards')).map(m=>m[1]);
@@ -95,7 +102,7 @@ for (const [path,html] of pages) {
     assert.ok(html.indexOf('class="feature')<html.indexOf('class="overview"'),path);
     assert.match(html,/rel="prev"/,path);
     assert.match(html,/rel="next"/,path);
-    if(html.includes('data-player='))assert.ok(html.includes('src="/player.js?v=2"'),path);
+    if(html.includes('data-player='))assert.ok(html.includes('src="/player.js?v=3"'),path);
   }
   for (const [,ref] of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
     const url=new URL(ref,origin+path);
