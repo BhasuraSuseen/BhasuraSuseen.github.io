@@ -10,7 +10,7 @@ giscus_comments: false
 <br>
 Thesis Submitted as a partial fulfillment of the requirements of the B.Sc. in Computer Science (Hons) program. <br>
 <b>Technologies - </b>  Unity 3D, C#, Position Based Dynamics (PBD) framework. <br>
-<b>Advisors -</b> Dr. Manjusri  Wickramasinghe,  Mr. Chathura Jayalath. <br>
+<b>Advisors</b> · Dr. Manjusri Wickramasinghe and Dr. Chathura Jayalath<br>
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0"> 

@@ -18,6 +18,9 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 }
 assert.equal(pages.size,projects.length+2);
 const home=pages.get('/');
+assert.ok(home.includes('Visual Computing &amp; Interactive Media (VCIM)'));
+assert.ok(home.includes('Department of Visualization (VizLab)'));
+assert.ok(home.includes('into the motion and behavior of virtual and physical agents'));
 assert.equal((await read('/round-15.svg')).match(/<circle /g)?.length,15);
 const logo=await read('/mark.svg');
 const radii=[...logo.matchAll(/<circle [^>]*r="([^"]+)"/g)].map(m=>m[1]);
@@ -32,6 +35,7 @@ const thesisPage=pages.get('/technical/2_technical/');
 const entry=home.split('id="twining-thesis"')[1].split('</article>')[0];
 assert.ok(entry.includes('<h3><a href="/technical/2_technical/">'));
 assert.ok(entry.includes('<strong>Bhasura S. Gunawardhana</strong>'));
+for(const html of [entry,thesisPage]) assert.ok(html.includes('Dr. Chathura Jayalath'));
 const abstract=entry.split('<summary>Abstract</summary>')[1].split('</details>')[0];
 assert.equal(abstract.match(/<p>/g)?.length,3);
 assert.ok(abstract.length>1700&&thesisPage.includes(abstract));

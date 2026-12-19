@@ -41,9 +41,10 @@ async function project([id,year,title,type,group,summary,short]) {
   const {img,redirect}=parse(front);
   let figure=0, video=0;
   // Use the author's original thesis text for both the project and Publications.
-  let abstract;
+  let abstract,advisors;
   let bodySource=content;
   if(id==='t2'){
+    advisors=content.match(/<b>Advisors<\/b> · ([^<]+)/)?.[1];
     const match=content.match(/<b>Thesis Abstract<\/b><br>([\s\S]*?)<\/div>/);
     if(!match) throw Error('Missing thesis abstract in '+slug);
     abstract=match[1].trim().split(/\r?\n\s*\r?\n/).map(p=>p.replace(/\s+/g,' ').trim());
@@ -82,7 +83,7 @@ async function project([id,year,title,type,group,summary,short]) {
   const photo='/media/feature-'+id+'.webp';
   await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,extra:demo?'<script src="/player.js" defer></script>':'',
     schema:{'@type':'CreativeWork',name:title,award:recognition[id],description:summary,creator:{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
-  return {id,year,title,type,group,short,img,url,abstract};
+  return {id,year,title,type,group,short,img,url,abstract,advisors};
 }
 
 async function cv(){
@@ -104,7 +105,7 @@ async function cv(){
   await page('/cv/',layout({url:'/cv/',title:'CV | '+name,description,body,schema:{'@type':'ProfilePage',url:origin+'/cv/',mainEntity:{'@type':'Person',name,url:origin+'/'}}}));
 }
 
-await mkdir('_site/assets',{recursive:true});
+for(const dir of ['assets','media']) await mkdir('_site/'+dir,{recursive:true});
 await save('/mark.svg',die);
 await save('/round-15.svg',round15);
 for (const file of ['style.css','home.js','player.js']) await copyFile('site/'+file,'_site/'+file);

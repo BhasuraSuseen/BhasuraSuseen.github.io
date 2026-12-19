@@ -26,7 +26,7 @@ export async function opening({id,title,type,year,img,video}){
   const {width,height}=await image.clone().resize({width:2160,height:2160,fit:'inside',withoutEnlargement:true})
     .webp({quality:88}).toFile('_site'+base+'.webp');
   if(width>900) await image.resize(900).webp({quality:85}).toFile('_site'+base+'-small.webp');
-  const responsive=width>900?`srcset="${base}-small.webp 900w, ${base}.webp ${width}w" sizes="96vw"`:'';
+  const responsive=width>900?`srcset="${base}-small.webp 900w, ${base}.webp ${width}w" sizes="100vw"`:'';
   const picture=`<img src="${base}.webp" ${responsive} width="${width}" height="${height}" fetchpriority="high" alt="${name}">`;
   let media=`<a href="/${img}" aria-label="Open full-resolution image of ${name}">${picture}</a>`;
   if(id==='m22'){

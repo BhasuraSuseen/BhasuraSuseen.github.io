@@ -5,9 +5,10 @@ export const scholar = 'https://scholar.google.com/citations?user=5FgRyXcAAAAJ';
 export const linkedin = 'https://www.linkedin.com/in/bhasura-gunawardhana/';
 export const github = 'https://github.com/BhasuraSuseen';
 export const poster = 'https://pvfa.tamu.edu/faculty-research-and-creative-works/research-and-creative-works-day/';
+export const vcim = 'https://pvfa.tamu.edu/academics/visualization-program/ph-d-in-visual-computing-and-interactive-media/';
 export const lab = 'https://vvai-lab.github.io/people/';
 export const pdf = '/assets/pdf/Bhasura_Gunawardhana_CV.pdf';
-export const description = 'I study interactive computer graphics and AI-assisted animation at Texas A&M University. I explore human intent and motion in virtual and physical agents, multimodal XR interaction, and collaboration in virtual production.';
+export const description = 'VCIM PhD student at Texas A&M studying interactive computer graphics, AI, human intent, virtual and physical agents, XR interaction and virtual production.';
 
 // ID matches the original collection and filename (m = myprojects, t = technical).
 // Short labels keep the timeline readable on small screens.
@@ -83,7 +84,7 @@ export const timelineEvents = [
   ['lab','Joined VVAI Lab','Jan 2025','bottom','Research','Joined Dr. Wai Tong’s lab',lab,'vvai'],
   ['m20','FrogSized','Fall 2024','top','Projects','3D modeling and animation class'],
   ['vpi','VPI','Aug 2024','bottom','Work','Research assistant · Virtual Production Institute','/cv/#research-experience'],
-  ['tamu','Joined Texas A&M Visualization','Fall 2024','top','Education','Joined Visualization at Texas A&M University','/cv/#research-experience','tamu'],
+  ['tamu','Joined Texas A&M Visualization','Fall 2024','top','Education','Joined the Department of Visualization (VizLab) at Texas A&M University','/cv/#research-experience','tamu'],
   ['paper','ISMAR paper','2024','top','Research Publications','User-aware interactive virtual agents in VR','#gunawardhana2024toward'],
   ['msc','MSc graduation','Aug 2024','bottom','Education','MSc in Computer Science · University of Houston','/cv/#education','houston'],
   ['ta','Graphics TA','2023–24','top','Work','Instructional assistant · Interactive Computer Graphics','/cv/#teaching-experience'],

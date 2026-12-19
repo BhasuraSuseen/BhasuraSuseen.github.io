@@ -1,11 +1,9 @@
 import sharp from 'sharp';
-import { mkdir } from 'node:fs/promises';
 
 const output = '_site/media';
 export const paper = 'assets/img/publication_preview/TwardsUserAwareInteractiveAgents.png';
 
 export async function images(projects, gallery) {
-  await mkdir(output, {recursive:true});
   const thumb = (source,id,width,height,opts={}) => sharp(source).rotate()
     .resize(width,height,opts).webp({quality:84}).toFile(`${output}/${id}.webp`);
 

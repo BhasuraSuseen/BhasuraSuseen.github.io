@@ -56,7 +56,7 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
 <link rel="icon" href="/round-15.svg">
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
 ${home?'<script src="/home.js?v=8" defer></script>':''}
