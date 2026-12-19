@@ -28,14 +28,13 @@ export async function images(projects, gallery) {
 
   await thumb('assets/img/prof_pic.jpg','portrait',560,604,{position:'bottom'});
   await thumb(paper,'agents',500);
-  const dots = {stage, paper, motion:paper, crew:'site/sixth-side-crew.jpg',
-    wire:'assets/img/ic_1.jpg', thoughts:'assets/img/got_6.jpg', lol:'assets/img/lol_1.jpg'};
+  const dots = {stage, paper, gameClass:'assets/img/got_2.jpg', crew:'site/sixth-side-crew.jpg'};
   for (const p of projects) {
     dots[p.id] = p.img;
     await thumb(p.img,p.id,780,480);
   }
   for (const [id,source] of Object.entries(dots)) {
-    const options=['m22','motion'].includes(id)?{position:'left'}:id==='paper'?{position:'right'}:{};
+    const options=id==='m22'?{position:'left'}:id==='paper'?{position:'right'}:{};
     await thumb(source,'dot-'+id,100,100,options);
   }
   for (const [path,id] of gallery) {

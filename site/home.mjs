@@ -1,4 +1,4 @@
-import {name, origin, email, scholar, lab, news, periods, contributions, description} from './content.mjs';
+import {name, origin, email, scholar, lab, news, periods, milestones, distinctions, contributions, description} from './content.mjs';
 import {layout, escape, icon, socials} from './layout.mjs';
 
 const bio = `<section id="about" aria-labelledby="name">
@@ -8,11 +8,11 @@ const bio = `<section id="about" aria-labelledby="name">
     <p class="role">Second-year PhD student <span>at</span> <a href="${lab}">Texas A&amp;M University</a></p>
   </div>
   <div class="bio">
-    <p>I study Visual Computing &amp; Interactive Media with <strong>Dr. Wai Tong</strong> in the <a href="${lab}">VVAI Lab</a>.</p>
-    <p>My research explores how creators can <strong>direct virtual and physical embodied agents</strong>. I use speech, gestures, and movement to give creators control over how agents act and respond.</p>
+    <p>I research <strong>interactive computer graphics and AI-assisted animation</strong> with Dr. Wai Tong in the <a href="${lab}">VVAI Lab</a>.</p>
+    <p>How can AI translate <strong>human intent into motion</strong> while keeping creators in control? I study motion synthesis for virtual and physical embodied agents, focusing on how creators direct their actions and responses.</p>
     <details>
       <summary>More about me ${icon('down')}</summary>
-      <p>My interests span computer graphics, human–computer interaction (HCI), human–robot interaction (HRI), simulation, and XR (AR, VR, and MR). I’m especially interested in motion synthesis and AI-assisted animation for immersive environments.</p>
+      <p>I’m pursuing a PhD in Visual Computing &amp; Interactive Media. My work draws on human–computer interaction (HCI), human–robot interaction (HRI), simulation, and XR (AR, VR, and MR). I’m exploring how creators can express their intentions through speech, gesture, and movement as they direct an agent.</p>
       <p>For my MSc in Computer Science at the University of Houston, I studied <a href="#publications">conversational animation synthesis</a>. My BSc Honours thesis at the University of Colombo explored the <a href="/technical/2_technical/">biomechanics of twining plants</a> through simulation.</p>
       <p>I spent six months as an R&amp;D intern at Synopsys and over three years as a software engineer at SimCentric Technologies. I helped build <a href="/technical/1_technical/">SAF-TAC</a>, a multiplayer VR and desktop training simulator built in Unreal Engine that received an Epic MegaGrant.</p>
     </details>
@@ -21,18 +21,44 @@ const bio = `<section id="about" aria-labelledby="name">
 </section>`;
 
 function timeline(items) {
-  const projectById=new Map(items.map(p=>[p.id,p]));
-  const marks=new Set([...periods.map(p=>p.logo),'astro','synopsys','vvai']);
-  function leaf(entry) {
-    const p=projectById.get(entry);
-    if(typeof entry==='string'&&!p) throw Error('Unknown timeline project '+entry);
-    const [label,date,kind,key,url,subtitle]=p
-      ? [p.short || p.title,p.year,p.group==='Research'?['Projects','Research']:'Projects',p.id,p.url,p.type.split(' · ')[0]]
-      : entry;
+  const marks=new Set([...periods.map(p=>p[2]),'astro','synopsys','vvai']);
+  const captions={m22:'Sixth Side',m21:'Backpack',m20:'FrogSized',t3:'VR volume',t4:'Faces',
+    m18:'Painting',m11:'Figure',m4:'Banking',m17:'Olympiad',m1:'VR archery',m2:'Under ice',
+    m6:'Drawing',t2:'Twining',m8:'Bamboo',m3:'Creature',t12:'Measure Wire',m9:'Thoughts',
+    t6:'Hospital',m16:'Romenthe',m13:'IEEE',m14:'Posters',m19:'Set design',m5:'Right Is Wrong',m10:'Statue Thieves'};
+  const events=[...milestones];
+  for(const p of items){
+    const award=distinctions[p.id];
+    const kinds=['Projects'];
+    if(p.group==='Research') kinds.push('Research');
+    if(award) kinds.push('Awards');
+    const year=award?Number(award[0].slice(0,4)):p.year;
+    events.push([year,captions[p.id]||p.title,kinds,p.id,p.url,p.title+' · '+(award?.[1]||p.type),award?.[0]||String(p.year)]);
+  }
+  const first=Math.min(...events.map(e=>e[0]));
+  const latest=Math.max(...events.map(e=>e[0]));
+  const years=Array.from({length:latest-first+1},(_,i)=>latest-i);
+
+  // Adjacent spans meet at the transition month. Projects are grouped by year
+  // so the layout does not imply exact dates for year-only entries.
+  let end=latest+1;
+  const spans=periods.map(([title,role,key,dates,year,month,url])=>{
+    const start=year?year+(month-1)/12:first;
+    const length=end-start;
+    end=start;
+    return `<li style="--years:${length.toFixed(6)}">
+      <a href="${url}"><img src="/marks/${key}.webp" width="44" height="44" alt="">
+      <span><strong>${escape(title)}</strong><small>${escape(role)} · ${dates}</small></span></a>
+    </li>`;
+  });
+
+  function leaf([year,label,kind,key,url,detail,date]){
     const image=marks.has(key)?'/marks/'+key:'/media/dot-'+key;
+    const text=[date,detail.startsWith(label)?detail:label+' · '+detail].join(' · ');
     return `<li class="leaf" data-kind="${[kind].flat().join(' ')}">
-      <a href="${url}"${key==='astro'?' title="Chairman, Royal College Colombo Astronomical Society"':''}><img src="${image}.webp" alt="" width="34" height="34" loading="lazy">
-        <span>${escape(label)}<small>${date} · ${escape(subtitle)}</small></span>
+      <a href="${url}" aria-label="${escape(text)}">
+        <img src="${image}.webp" alt="" width="36" height="36" loading="lazy">
+        <span>${escape(label)}</span>
       </a>
     </li>`;
   }
@@ -40,21 +66,21 @@ function timeline(items) {
     <div class="heading">
       <h2 id="timeline-title">Connecting Dots</h2>
       <div class="controls" hidden>
-        <label class="select"><select id="category" aria-label="Filter Connecting Dots">${['All','Research','Papers','Work','Education','Awards','Projects','Leadership'].map(t=>`<option>${t}</option>`).join('')}</select>${icon('down')}</label>
-        <button aria-label="Newer milestones" id="prev" disabled>${icon('arrow')}</button>
-        <button aria-label="Older milestones" id="next">${icon('arrow')}</button>
+        <label class="select"><select id="category" aria-label="Filter milestones">${['All','Research','Papers','Work','Awards','Projects','Leadership'].map(t=>`<option>${t}</option>`).join('')}</select>${icon('down')}</label>
+        <button aria-label="Newer years" id="prev" disabled>${icon('arrow')}</button>
+        <button aria-label="Earlier years" id="next">${icon('arrow')}</button>
       </div>
     </div>
-    <ol class="rail" aria-label="Education and work, newest first" tabindex="0">
-      ${periods.map(period=>`<li class="period" data-kind="${period.kind}">
-        <a class="trunk" href="${period.href}">
-          <img src="/marks/${period.logo}.webp" alt="" width="52" height="52">
-          <span><small>${period.dates}</small><strong>${escape(period.title)}</strong>${escape(period.role)}</span>
-        </a>
-        <ul id="branch-${period.logo}">${period.events.map(leaf).join('')}</ul>
-        <button class="branch-more" aria-expanded="false" aria-controls="branch-${period.logo}" hidden></button>
-      </li>`).join('')}
-    </ol>
+    <div class="rail" role="region" aria-label="Timeline from ${latest} to ${first}, newest first" tabindex="0">
+      <ol class="eras" aria-label="Education and employment">${spans.join('')}</ol>
+      <ol class="years" aria-label="Activities by year">
+        ${years.map(year=>`<li class="year">
+          <time datetime="${year}">${year}</time>
+          <ul>${events.filter(e=>e[0]===year).map(leaf).join('')}</ul>
+          <span class="event-detail" aria-hidden="true" hidden></span>
+        </li>`).join('')}
+      </ol>
+    </div>
   </section>`;
 }
 
@@ -100,13 +126,13 @@ export function homepage(items,p) {
     url:origin+'/',image:origin+'/media/portrait.webp',email,jobTitle:'PhD Researcher',
     affiliation:{'@type':'CollegeOrUniversity',name:'Texas A&M University'},
     alumniOf:['University of Houston','University of Colombo'].map(name=>({'@type':'CollegeOrUniversity',name})),
-    knowsAbout:['Computer graphics','Embodied agents','Motion synthesis','AI-assisted animation','Extended reality','Human-computer interaction','Human-robot interaction','Simulation','Virtual production'],
+    knowsAbout:['Interactive computer graphics','Motion synthesis','AI-assisted animation','Embodied agents','Extended reality','Human-computer interaction','Human-robot interaction','Simulation','Virtual production'],
     sameAs:socials.slice(1).map(s=>s[2])};
   const article = {'@type':'ScholarlyArticle',headline:p.title,datePublished:p.year,
     url:p.url,identifier:p.doi,isPartOf:{'@type':'PublicationVolume',name:p.booktitle},
     author:[{'@id':person['@id']},...p.authors.slice(1).map(name=>({'@type':'Person',name}))],
     encoding:{'@type':'MediaObject',contentUrl:p.pdf,encodingFormat:'application/pdf'}};
-  return layout({title:name+' | Computer Graphics, AI & XR Research',description,url:'/',
+  return layout({title:name+' | Interactive Computer Graphics & AI-Assisted Animation',description,url:'/',
     schema:{'@graph':[person,article,{'@type':'ProfilePage',url:origin+'/',mainEntity:{'@id':person['@id']}}]},
     body:bio+timeline(items)+updates+papers(p)+gallery(items)});
 }

@@ -40,10 +40,10 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
 <link rel="icon" href="/mark.svg">
 <link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/style.css?v=3">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script src="/home.js?v=2" defer></script>':''}
+${home?'<script src="/home.js?v=3" defer></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -7,7 +7,7 @@ export const github = 'https://github.com/BhasuraSuseen';
 export const poster = 'https://pvfa.tamu.edu/faculty-research-and-creative-works/research-and-creative-works-day/';
 export const lab = 'https://vvai-lab.github.io/people/';
 export const pdf = '/assets/pdf/Bhasura_Gunawardhana_CV.pdf';
-export const description = 'PhD student in Visual Computing & Interactive Media at Texas A&M University. I study how creators direct virtual and physical embodied agents through speech, gesture and movement in the VVAI Lab with Dr. Wai Tong.';
+export const description = 'I study interactive computer graphics and AI-assisted animation at Texas A&M University. My research explores how AI can translate human intent into motion while keeping creators in control of embodied agents.';
 
 // ID matches the original collection and filename (m = myprojects, t = technical).
 // Short labels keep the timeline readable on small screens.
@@ -52,64 +52,39 @@ export const news = [
   ['2024-08', 'Aug 2024', 'I started my PhD at <a href="/cv/#education">Texas A&amp;M University</a> after completing my MS at the University of Houston.'],
 ];
 
-// Each branch is a period of life. The smaller dots include independent work
-// from the same period as well as work at the named institution.
-// Project IDs reuse the gallery data. Other entries specify title, date,
-// category, thumbnail, link, and an optional subtitle.
+// The axis runs backwards. Month boundaries come from the CV. The school
+// segment describes the earlier years shown, without assuming enrollment dates.
 export const periods = [
-  {
-    title:'Texas A&M', dates:'2024–present', role:'PhD student', logo:'tamu', kind:'Education', href:'/cv/#education',
-    events:[
-      ['Directing agents','Now','Research','vvai','#about','VVAI Lab'],
-      ['Mixed reality','2026','Research','stage',poster,'Poster'],
-      'm22',
-      ['Virtual production','2024–present','Work','crew','/cv/#research-experience','RA'],
-      'm21','m20',
-      ['Industry course','2025','Work','crew','/cv/#teaching-experience','Teaching'],
-    ]
-  },
-  {
-    title:'University of Houston', dates:'2022–2024', role:'MSc in Computer Science', logo:'houston',kind:'Education',href:'/cv/#education',
-    events:[
-      ['IEEE ISMAR','2024','Papers','paper','#publications','VR agents'],
-      ['Motion synthesis','2022–24','Research','motion','/cv/#research-experience','Research'],
-      't3','t4',
-      ['Teaching assistant','2022–24','Work','houston','/cv/#teaching-experience','CS'],
-      'm18','m11',
-    ]
-  },
-  {
-    title:'SimCentric', dates:'2019–2022', role:'Software engineer', logo:'sim',kind:'Work',href:'/cv/#work-experience',
-    events:[
-      ['SAF-TAC','2019–22',['Projects','Awards'],'t1','/technical/1_technical/','Epic MegaGrant'],
-      ['Senior engineer','2021–22','Work','sim','/cv/#work-experience','SimCentric'],
-      'm15','m1','m4','m17','m2','m6',
-      ['Game design','2020','Work','m2','/cv/#teaching-experience','Visiting lecturer'],
-    ]
-  },
-  {
-    title:'University of Colombo', dates:'2015–2019', role:'BSc (Hons) in Computer Science', logo:'colombo',kind:'Education',href:'/cv/#education',
-    events:[
-      't2',
-      ['Synopsys','2017–18','Work','synopsys','/cv/#work-experience','R&D intern'],
-      ['Spiralation','2017','Awards','m8','/cv/#awards','Bamboo Game'],
-      ['Imagine Cup','2016','Awards','wire','/technical/12_technical/','1st runner-up'],
-      'm8','t5','m3','m12','t12','m9',
-      ['Games finalist','2016','Awards','thoughts','/myprojects/9_myproject/','Imagine Cup'],
-      't6','m16','m7','m13',
-      ['Imagine Cup','2015','Awards','lol','/myprojects/7_myproject/','2nd runner-up'],
-    ]
-  },
-  {
-    title:'Royal College', dates:'Before 2015', role:'High school · Colombo', logo:'royal',kind:'Education',href:'/cv/#leadership',
-    events:[
-      ['Senior prefect','2012–13','Leadership','royal','/cv/#leadership','Royal College'],
-      ['Astronomy','2011','Leadership','astro','/cv/#leadership','Society chairman'],
-      ['Right Is Wrong','2011',['Projects','Awards'],'m5','/myprojects/5_myproject/','Direction & script'],
-      ['Drama Society','2010','Leadership','royal','/cv/#leadership','Asst. chairman'],
-      'm14','m19','m10',
-    ]
-  },
+  ['Texas A&M University','PhD student','tamu','Aug 2024 – present',2024,8,'/cv/#education'],
+  ['University of Houston','MSc in Computer Science','houston','Aug 2022 – Aug 2024',2022,8,'/cv/#education'],
+  ['SimCentric Technologies','Software engineer → Senior software engineer','sim','Feb 2019 – Jul 2022',2019,2,'/cv/#work-experience'],
+  ['University of Colombo','BSc (Hons) in Computer Science','colombo','Feb 2015 – Feb 2019',2015,2,'/cv/#education'],
+  ['Royal College, Colombo','High school','royal','Before 2015',null,null,'/cv/#leadership'],
+];
+
+// A single event can belong to multiple filters. Related distinctions are
+// part of the project itself, even when the work spanned more than one year.
+export const distinctions={
+  t1:['2019–22','Epic MegaGrant'],
+  m8:['2017–18','Spiralation startup program'],
+  t12:['2016','Imagine Cup · Innovation runner-up'],
+  m9:['2016','Imagine Cup · Games finalist'],
+  m7:['2015','Imagine Cup · Games 2nd runner-up'],
+  m5:['2011','Best Direction & Best Script'],
+};
+
+export const milestones=[
+  [2026,'VVAI Lab','Research','vvai','#about','Interactive graphics & AI-assisted animation','Current'],
+  [2026,'MR poster','Research','stage',poster,'Shared mixed reality workspaces','Feb 2026'],
+  [2025,'Industry course','Work','crew','/cv/#teaching-experience','Unreal Engine technician & teaching assistant','Summer 2025'],
+  [2024,'ISMAR',['Papers','Research'],'paper','#publications','User-aware virtual agents · Conversation animation synthesis','Oct 2024'],
+  [2024,'VPI','Work','tamu','/cv/#research-experience','Research assistant · Virtual Production Institute','Aug 2024 – present'],
+  [2022,'Teaching','Work','houston','/cv/#teaching-experience','Instructional assistant · University of Houston','2022–24'],
+  [2020,'Lecturer','Work','gameClass','/cv/#teaching-experience','Game design · Academy of Design','Feb – Jul 2020'],
+  [2017,'Synopsys','Work','synopsys','/cv/#work-experience','R&D internship','Aug 2017 – Jan 2018'],
+  [2012,'Senior prefect','Leadership','royal','/cv/#leadership','Royal College','2012–13'],
+  [2011,'Astronomy','Leadership','astro','/cv/#leadership','Chairman · Royal College Astronomical Society','2011'],
+  [2010,'Drama Society','Leadership','royal','/cv/#leadership','Assistant chairman · Sinhala Drama Society','2010'],
 ];
 
 // The project grid pairs the medium with the contribution or method.

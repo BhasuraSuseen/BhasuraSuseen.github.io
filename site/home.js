@@ -15,56 +15,73 @@ function currentSection() {
     else link.removeAttribute('aria-current');
   });
 }
-function limits() {
+const years=[...document.querySelectorAll('.year')];
+const leaves=[...document.querySelectorAll('.leaf')];
+const activeYear=year=>category.value==='All'||year.querySelector('.leaf:not([hidden])');
+
+function destinations(){
   const max=rail.scrollWidth-rail.clientWidth;
-  prev.hidden=next.hidden=max<=1;
-  prev.disabled=rail.scrollLeft<=1;
-  next.disabled=rail.scrollLeft>=max-1;
+  const stop=years.map((year,index)=>activeYear(year)?Math.min(max,index*year.getBoundingClientRect().width):null)
+    .filter(x=>x!==null);
+  return [stop.findLast(x=>x<rail.scrollLeft-2),stop.find(x=>x>rail.scrollLeft+2)];
 }
-function move(direction) {
-  const step=rail.querySelector('.period:not([hidden])').getBoundingClientRect().width;
-  rail.scrollBy({left:direction*step,behavior:motion.matches?'instant':'smooth'});
+function limits(){
+  const [left,right]=destinations();
+  rail.classList.toggle('at-end',rail.scrollLeft>=rail.scrollWidth-rail.clientWidth-2);
+  prev.disabled=left===undefined;
+  next.disabled=right===undefined;
+}
+function move(direction){
+  const left=destinations()[direction];
+  if(left!==undefined) rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});
 }
 $('.controls').hidden=false;
-prev.onclick=()=>move(-1);
+prev.onclick=()=>move(0);
 next.onclick=()=>move(1);
 rail.addEventListener('scroll',limits,{passive:true});
 rail.addEventListener('keydown',e=>{
-  if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
-  e.preventDefault();
-  const direction=e.key==='ArrowRight'?1:-1;
-  if (e.target===rail) return move(direction);
-  const periods=[...rail.querySelectorAll('.period:not([hidden])')];
-  const index=periods.indexOf(e.target.closest('.period'));
-  periods[index+direction]?.querySelector('.trunk').focus();
-});
-
-const previewCount=4;
-function renderBranch(period,expanded=false) {
-  const filter=category.value;
-  const leaves=[...period.querySelectorAll('.leaf')];
-  const button=period.querySelector('.branch-more');
-  let shown=0;
-  for (const [index,leaf] of leaves.entries()) {
-    leaf.hidden=filter==='All' ? !expanded && index>=previewCount : !leaf.dataset.kind.split(' ').includes(filter);
-    if(!leaf.hidden) shown++;
+  if(e.key==='Home'||e.key==='End'){
+    e.preventDefault();
+    const end=e.key==='End';
+    if(e.target===rail) rail.scrollLeft=end?rail.scrollWidth:0;
+    else {
+      const links=rail.querySelectorAll(e.target.closest('.eras')?'.eras a':'.leaf:not([hidden]) a');
+      links[end?links.length-1:0].focus();
+    }
+    return;
   }
-  period.hidden=shown===0 && period.dataset.kind!==filter;
-  button.hidden=filter!=='All'||leaves.length<=previewCount;
-  button.setAttribute('aria-expanded',String(expanded));
-  button.textContent=expanded?'Show less':'+ '+(leaves.length-previewCount)+' more';
-  button.setAttribute('aria-label',button.textContent+' · '+period.querySelector('strong').textContent);
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+  e.preventDefault();
+  const right=e.key==='ArrowRight';
+  if(e.target===rail) return move(Number(right));
+  const selector=e.target.closest('.eras')?'.eras a':'.leaf:not([hidden]) a';
+  const links=[...rail.querySelectorAll(selector)];
+  links[links.indexOf(e.target)+(right?1:-1)]?.focus();
+});
+for(const leaf of leaves){
+  const detail=leaf.closest('.year').querySelector('.event-detail');
+  const link=leaf.querySelector('a');
+  function describe(){
+    detail.textContent=link.getAttribute('aria-label');
+    detail.hidden=false;
+  }
+  function clear(){detail.hidden=true;}
+  link.addEventListener('pointerenter',describe);
+  link.addEventListener('pointerleave',clear);
+  link.addEventListener('focus',describe);
+  link.addEventListener('blur',clear);
 }
-for(const period of rail.children){
-  const toggle=period.querySelector('.branch-more');
-  toggle.onclick=()=>renderBranch(period,toggle.getAttribute('aria-expanded')!=='true');
-  renderBranch(period);
-}
-category.onchange=()=>{
-  for(const period of rail.children) renderBranch(period);
-  rail.scrollLeft=0;
+function filterYears(){
+  for(const leaf of leaves){
+    leaf.hidden=category.value!=='All'&&!leaf.dataset.kind.split(' ').includes(category.value);
+  }
+  for(const year of years) year.querySelector('.event-detail').hidden=true;
+  const index=years.findIndex(activeYear);
+  rail.scrollLeft=Math.max(0,index)*years[0].getBoundingClientRect().width;
   limits();
-};
+}
+category.onchange=filterYears;
+filterYears();
 
 const more=$('#more');
 more.hidden=false;
