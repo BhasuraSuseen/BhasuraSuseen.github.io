@@ -8,9 +8,9 @@ Run `npm ci`, `npm run build`, then `npm test`. Serve the resulting directory wi
 
 ## Editing
 
-- Update the bio and homepage sections in `site/home.mjs`. Site-wide links, news, project labels, and non-project timeline entries live in `site/content.mjs`.
-- Add projects to the projects array in newest-first order. Each ID maps to the corresponding numbered file in `_myprojects` or `_technical`. The builder reads YAML front matter, HTML, figure includes, and YouTube embeds from those files. Each entry also creates a timeline dot.
+- Update the bio and homepage sections in `site/home.mjs`. Site-wide links, news, project labels, and Connecting Dots branches live in `site/content.mjs`.
+- Add projects to the projects array in newest-first order. Each ID maps to the corresponding numbered file in `_myprojects` or `_technical`. The builder reads YAML front matter, HTML, figure includes, and YouTube embeds from those files. Add the project ID to the corresponding period in Connecting Dots. The timeline also supports entries with more than one category.
 - Edit the web CV in `_data/cv.yml`. Replace the PDF separately in `assets/pdf`.
 - The paper section reads the current single entry in `_bibliography/papers.bib`. To add more publications, extend the publication parser, paper template and metadata with the new authors, venue, PDF, and preview image.
-- Edit styles in `site/style.css` and scroll behavior in `site/home.js`. The build creates WebP thumbnails and gallery images from the original media.
+- Edit styles in `site/style.css` and scroll behavior in `site/home.js`. The build creates WebP thumbnails and gallery images from the original media. Organization marks and the Astronomical Society photo are in `site/marks/`, with official source URLs in `sources.json`.
 - The [Sixth Side](https://sixthside.github.io/) production photo is used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and cropped for the timeline.

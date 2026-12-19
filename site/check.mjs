@@ -17,6 +17,11 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
   pages.set(url.pathname,html);
 }
 assert.equal(pages.size,projects.length+2);
+const home=pages.get('/');
+const branchLinks=[...home.matchAll(/<li class="leaf" data-kind="[^"]*Projects[^"]*">\s*<a href="([^"]+)"/g)].map(m=>m[1]);
+const galleryLinks=[...home.matchAll(/<a href="([^"]+)" data-group=/g)].map(m=>m[1]);
+assert.equal(galleryLinks.length,projects.length);
+assert.deepEqual(branchLinks.sort(),galleryLinks.sort(),'Every gallery project needs one timeline branch');
 for (const [path,html] of pages) {
   for (const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url=new URL(ref,origin+path);

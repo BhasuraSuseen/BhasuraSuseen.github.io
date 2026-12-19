@@ -7,7 +7,7 @@ export const github = 'https://github.com/BhasuraSuseen';
 export const poster = 'https://pvfa.tamu.edu/faculty-research-and-creative-works/research-and-creative-works-day/';
 export const lab = 'https://vvai-lab.github.io/people/';
 export const pdf = '/assets/pdf/Bhasura_Gunawardhana_CV.pdf';
-export const description = 'PhD student in Visual Computing & Interactive Media at Texas A&M University. Research in computer graphics, generative AI, mixed reality and virtual production.';
+export const description = 'PhD student in Visual Computing & Interactive Media at Texas A&M University. I study how creators direct virtual and physical embodied agents through speech, gesture and movement in the VVAI Lab with Dr. Wai Tong.';
 
 // ID matches the original collection and filename (m = myprojects, t = technical).
 // Short labels keep the timeline readable on small screens.
@@ -52,24 +52,75 @@ export const news = [
   ['2024-08', 'Aug 2024', 'I started my PhD at <a href="/cv/#education">Texas A&amp;M University</a> after completing my MS at the University of Houston.'],
 ];
 
-// Dated roles and distinctions join the project collection in reverse date order.
-// An image key can refer to a project or a dedicated thumbnail.
-export const milestones = [
-  [2026, 'Mixed Reality', 'Research', 'stage', poster, 'Shared mixed reality workspaces for virtual film production · Research & Creative Works Day'],
-  [2024, 'IEEE ISMAR', 'Papers', 'paper', '#publications', 'User-aware interactive virtual agents in VR'],
-  [2024, 'PhD at Texas A&M', 'Education', 'tamu', '/cv/#education', 'Visual Computing & Interactive Media'],
-  [2024, 'Virtual Production', 'Work', 'crew', '/cv/#research-experience', 'Virtual Production Institute · Texas A&M University'],
-  [2024, 'MS in CS', 'Education', 'houston', '/cv/#education', 'University of Houston · Computer Science'],
-  [2022, 'VR Agents', 'Research', 'paper', '/cv/#research-experience', 'Conversation animation synthesis · University of Houston'],
-  [2022, 'Teaching Assistant', 'Work', 'houston', '/cv/#teaching-experience', 'Graphics, software design and programming · University of Houston'],
-  [2021, 'Senior Engineer', 'Work', 't1', '/cv/#work-experience', 'SimCentric Technologies · 2021–2022'],
-  [2020, 'Game Design', 'Work', 'm2', '/cv/#teaching-experience', 'Visiting lecturer · Academy of Design'],
-  [2019, 'SimCentric', 'Work', 't1', '/cv/#work-experience', 'Software engineer · 2019–2021'],
-  [2019, 'BS in CS', 'Education', 'colombo', '/cv/#education', 'University of Colombo School of Computing'],
-  [2017, 'Spiralation', 'Awards', 'm8', '/cv/#awards', 'Startup support program · Bamboo Game'],
-  [2017, 'Synopsys', 'Work', 'synopsys', '/cv/#work-experience', 'Research and development intern · 2017–2018'],
-  [2016, 'Imagine Cup', 'Awards', 'wire', '/technical/12_technical/', 'First runner-up in Innovation · Measure Wire'],
-  [2016, 'Games Finalist', 'Awards', 'thoughts', '/myprojects/9_myproject/', 'Imagine Cup Sri Lanka · Game of Thoughts'],
-  [2015, 'Imagine Cup', 'Awards', 'lol', '/myprojects/7_myproject/', 'Second runner-up in Games · LOL Game'],
-  [2011, 'Direction & Script', 'Awards', 'm5', '/cv/#awards', 'Best Direction and Best Script · Right Is Wrong'],
+// Each branch is a period of life. The smaller dots include independent work
+// from the same period as well as work at the named institution.
+// Project IDs reuse the gallery data. Other entries specify title, date,
+// category, thumbnail, link, and an optional subtitle.
+export const periods = [
+  {
+    title:'Texas A&M', dates:'2024–present', role:'PhD student', logo:'tamu', kind:'Education', href:'/cv/#education',
+    events:[
+      ['Directing agents','Now','Research','vvai','#about','VVAI Lab'],
+      ['Mixed reality','2026','Research','stage',poster,'Poster'],
+      'm22',
+      ['Virtual production','2024–present','Work','crew','/cv/#research-experience','RA'],
+      'm21','m20',
+      ['Industry course','2025','Work','crew','/cv/#teaching-experience','Teaching'],
+    ]
+  },
+  {
+    title:'University of Houston', dates:'2022–2024', role:'MSc in Computer Science', logo:'houston',kind:'Education',href:'/cv/#education',
+    events:[
+      ['IEEE ISMAR','2024','Papers','paper','#publications','VR agents'],
+      ['Motion synthesis','2022–24','Research','motion','/cv/#research-experience','Research'],
+      't3','t4',
+      ['Teaching assistant','2022–24','Work','houston','/cv/#teaching-experience','CS'],
+      'm18','m11',
+    ]
+  },
+  {
+    title:'SimCentric', dates:'2019–2022', role:'Software engineer', logo:'sim',kind:'Work',href:'/cv/#work-experience',
+    events:[
+      ['SAF-TAC','2019–22',['Projects','Awards'],'t1','/technical/1_technical/','Epic MegaGrant'],
+      ['Senior engineer','2021–22','Work','sim','/cv/#work-experience','SimCentric'],
+      'm15','m1','m4','m17','m2','m6',
+      ['Game design','2020','Work','m2','/cv/#teaching-experience','Visiting lecturer'],
+    ]
+  },
+  {
+    title:'University of Colombo', dates:'2015–2019', role:'BSc (Hons) in Computer Science', logo:'colombo',kind:'Education',href:'/cv/#education',
+    events:[
+      't2',
+      ['Synopsys','2017–18','Work','synopsys','/cv/#work-experience','R&D intern'],
+      ['Spiralation','2017','Awards','m8','/cv/#awards','Bamboo Game'],
+      ['Imagine Cup','2016','Awards','wire','/technical/12_technical/','1st runner-up'],
+      'm8','t5','m3','m12','t12','m9',
+      ['Games finalist','2016','Awards','thoughts','/myprojects/9_myproject/','Imagine Cup'],
+      't6','m16','m7','m13',
+      ['Imagine Cup','2015','Awards','lol','/myprojects/7_myproject/','2nd runner-up'],
+    ]
+  },
+  {
+    title:'Royal College', dates:'Before 2015', role:'High school · Colombo', logo:'royal',kind:'Education',href:'/cv/#leadership',
+    events:[
+      ['Senior prefect','2012–13','Leadership','royal','/cv/#leadership','Royal College'],
+      ['Astronomy','2011','Leadership','astro','/cv/#leadership','Society chairman'],
+      ['Right Is Wrong','2011',['Projects','Awards'],'m5','/myprojects/5_myproject/','Direction & script'],
+      ['Drama Society','2010','Leadership','royal','/cv/#leadership','Asst. chairman'],
+      'm14','m19','m10',
+    ]
+  },
 ];
+
+// The project grid pairs the medium with the contribution or method.
+export const contributions = {
+  m22:'Writer & co-director',m21:'Asset surfacing',m20:'Modeling & animation',
+  t3:'Ray marching in VR',t4:'RetinaFace',m18:'Painting',m11:'Procreate',
+  t1:'Software engineering',m4:'3D animation',m17:'Director & editor',
+  m15:'Adobe XD',m1:'Gameplay & level design',m2:'Gameplay design',m6:'Drawing',
+  t2:'Undergraduate thesis',m8:'Unreal Engine',t5:'Front-end development',
+  m3:'Sculpting & rigging',m12:'Graphic design',t12:'Android app & hardware',
+  m9:'Gameplay design',t6:'Panadura Base Hospital',m16:'Writer & director',
+  m7:'Unity',m13:'Print design',m14:'Poster series',m19:'Set design',
+  m5:'Writer & director',m10:'Actor & set designer',
+};

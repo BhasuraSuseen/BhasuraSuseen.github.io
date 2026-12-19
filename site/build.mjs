@@ -85,6 +85,7 @@ async function cv(){
 
 await mkdir('_site/assets',{recursive:true});
 for (const file of ['style.css','home.js','mark.svg']) await copyFile('site/'+file,'_site/'+file);
+await cp('site/marks','_site/marks',{recursive:true});
 const font='node_modules/@fontsource-variable/inter/';
 await copyFile(font+'files/inter-latin-wght-normal.woff2','_site/inter.woff2');
 await copyFile(font+'LICENSE','_site/inter-license.txt');

@@ -21,30 +21,22 @@ const stage = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="240" h
     <path fill="none" stroke-width="1.5" d="M86 57l68 35v79M154 57L86 92v79M52 113l68 38 68-38"/>
   </g></svg>`);
 
-function monogram(letters, color) {
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
-    <rect width="200" height="200" fill="${color}"/>
-    <text x="100" y="122" text-anchor="middle" fill="white" font-family="DejaVu Serif,Georgia,serif" font-weight="bold" font-size="${letters.length>3?52:66}">${letters}</text></svg>`);
-}
-
 export async function images(projects, gallery) {
   await mkdir(output, {recursive:true});
   const thumb = (source,id,width,height,opts={}) => sharp(source).rotate()
     .resize(width,height,opts).webp({quality:84}).toFile(`${output}/${id}.webp`);
 
   await thumb('assets/img/prof_pic.jpg','portrait',560,604,{position:'bottom'});
-  await thumb(paper,'agents',760);
-  const dots = {stage, paper, crew:'site/sixth-side-crew.jpg',
-    tamu:monogram('A&amp;M','#500000'), houston:monogram('UH','#be102f'),
-    colombo:monogram('UCSC','#242f70'), synopsys:monogram('S','#553292'),
+  await thumb(paper,'agents',500);
+  const dots = {stage, paper, motion:paper, crew:'site/sixth-side-crew.jpg',
     wire:'assets/img/ic_1.jpg', thoughts:'assets/img/got_6.jpg', lol:'assets/img/lol_1.jpg'};
   for (const p of projects) {
     dots[p.id] = p.img;
     await thumb(p.img,p.id,780,480);
   }
   for (const [id,source] of Object.entries(dots)) {
-    const options=id==='m22'?{position:'left'}:{};
-    await thumb(source,'dot-'+id,178,178,options);
+    const options=['m22','motion'].includes(id)?{position:'left'}:id==='paper'?{position:'right'}:{};
+    await thumb(source,'dot-'+id,100,100,options);
   }
   for (const [path,id] of gallery) {
     await thumb(path,id,1500,undefined,{withoutEnlargement:true});
