@@ -57,13 +57,13 @@ const updates = `<section id="news" aria-labelledby="news-title">
   <ul id="updates">${news.map(([date,label,text])=>`<li><time datetime="${date}">${label}</time><span>${text}</span></li>`).join('')}</ul>
 </section>`;
 
-function publications(p) {
+function publications(p,undergrad) {
   const entries=[
-    {id:p.key,tag:'Conference',venue:'IEEE ISMAR 2024',title:p.title,img:'agents',authors:`<strong>${p.authors[0]}</strong>, ${p.authors.slice(1).join(', ')}`,pdf:p.pdf,link:p.url,label:'DOI',abstract:p.abstract,citation:p.citation},
+    {id:p.key,tag:'Conference',venue:'IEEE ISMAR 2024',title:p.title,img:'agents',authors:`<strong>${p.authors[0]}</strong>, ${p.authors.slice(1).join(', ')}`,pdf:p.pdf,link:p.url,label:'DOI',abstract:[p.abstract],citation:p.citation},
     {id:'twining-thesis',tag:'Thesis',venue:'BSc (Hons) · January 2019',title:thesis.title,img:'t2',
-      authors:`<strong>${thesis.author}</strong> · ${thesis.institution}`,pdf:thesis.pdf,link:thesis.url,label:'UCSC archive',abstract:thesis.abstract,
+      authors:`<strong>${thesis.author}</strong> · ${thesis.institution}`,pdf:thesis.pdf,link:thesis.url,label:'UCSC archive',abstract:undergrad.abstract,project:undergrad.url,
       citation:`@misc{gunawardhana2019twining,
-  author = {Gunawardhana, K. M. Bhasura Suseen},
+  author = {Gunawardhana, Bhasura S.},
   title = {${thesis.title}},
   howpublished = {B.Sc. (Hons) thesis, ${thesis.institution}},
   year = {2019},
@@ -76,11 +76,10 @@ function publications(p) {
   ${entries.map(e=>`<article class="paper" id="${e.id}">
     <a class="preview" href="${e.pdf}" aria-label="${escape(e.title)} PDF"><img loading="lazy" src="/media/${e.img}.webp" width="124" height="90" alt=""></a>
     <div><div class="venue"><span>${e.tag}</span> ${e.venue}</div>
-    <h3><a href="${e.link}">${escape(e.title)}</a></h3>
+    <h3><a href="${e.project||e.link}">${escape(e.title)}</a></h3>
     <p>${e.authors}</p>
     <div class="links"><a href="${e.pdf}">${icon('file')} PDF</a><a href="${e.link}">${e.label} ${icon('external')}</a>
-    ${e.tag==='Thesis'?'<a href="/technical/2_technical/">Project</a>':''}
-    <details><summary>Abstract</summary><p>${escape(e.abstract)}</p></details>
+    <details><summary>Abstract</summary>${e.abstract.map(paragraph=>`<p>${escape(paragraph)}</p>`).join('')}</details>
     <details><summary>BibTeX</summary><div><pre>${escape(e.citation)}</pre><button class="copy" hidden>${icon('copy')} <span aria-live="polite">Copy BibTeX</span></button></div></details></div>
     </div>
   </article>`).join('')}
@@ -89,26 +88,17 @@ function publications(p) {
 
 function gallery(items) {
   return `<section id="portfolio" aria-labelledby="gallery-title">
-    <div class="heading"><div class="project-title"><h2 id="gallery-title">Projects</h2>
-        <button id="play" hidden aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true"><path d="M2 5.8 10 1l8 4.8v8.4L10 19l-8-4.8Zm0 0 8 4.5 8-4.5M10 10.3V19"/></svg> Play Bamboo Hop</button></div>
+    <div class="heading"><h2 id="gallery-title">Projects</h2>
       <div class="filters" role="group" aria-label="Filter projects" hidden>
         ${['All','Research','Film & 3D','Engineering','Games','Art & design'].map(t=>`<button aria-pressed="${t==='All'}">${escape(t)}</button>`).join('')}
       </div>
     </div>
     <div class="gallery">${items.map(p=>`<a href="${p.url}" data-group="${escape(p.group)}">
-      <div class="credits"><time>${p.year}</time><div><h3>${escape(p.title)}</h3>${distinction(p.id)}
+      <div class="credits"><time>${p.year}</time><div><div class="title-line"><h3>${escape(p.title)}</h3>${distinction(p.id,true)}</div>
         <span>${escape(p.type)} <i>—</i> ${escape(contributions[p.id])}</span></div>
       </div>
       <div class="still"><img loading="lazy" src="/media/${p.id}.webp" width="780" height="480" alt=""></div>
     </a>`).join('')}</div>
-    <dialog id="bamboo" aria-labelledby="game-title">
-      <div class="game-bar"><h3 id="game-title">Bamboo Hop</h3><span id="score">0 / 5</span><button id="close-game" aria-label="Close game">×</button></div>
-      <canvas id="pond" aria-label="A wireframe frog and bamboo platforms"></canvas>
-      <div class="game-controls"><p id="hint" aria-live="polite">Hold to charge. Release in the purple zone to jump.</p>
-      <div id="meter"><i></i><b></b></div>
-      <button id="jump">Hold to jump</button>
-      <small>Use touch or Space · Inspired by <a href="/myprojects/8_myproject/">Bamboo Game</a></small></div>
-    </dialog>
   </section>`;
 }
 
@@ -125,5 +115,5 @@ export function homepage(items,p) {
     encoding:{'@type':'MediaObject',contentUrl:p.pdf,encodingFormat:'application/pdf'}};
   return layout({title:name+' | Interactive Computer Graphics & AI-Assisted Animation',description,url:'/',
     schema:{'@graph':[person,article,{'@type':'Thesis',name:thesis.title,author:{'@id':person['@id']},dateCreated:thesis.date,url:thesis.url,educationalLevel:'Bachelor of Science (Honours)',sourceOrganization:{'@type':'CollegeOrUniversity',name:thesis.institution}},{'@type':'ProfilePage',url:origin+'/',mainEntity:{'@id':person['@id']}}]},
-    body:bio+timeline(items)+updates+publications(p)+gallery(items)});
+    body:bio+timeline(items)+updates+publications(p,items.find(item=>item.id==='t2'))+gallery(items)});
 }

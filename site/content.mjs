@@ -45,12 +45,11 @@ export const projects = [
 
 export const thesis = {
   title:'Simulation of Climbing Plants with Twining Behaviour',
-  author:'K. M. Bhasura Suseen Gunawardhana',
+  author:'Bhasura S. Gunawardhana',
   institution:'University of Colombo School of Computing',
   date:'2019-01',
   url:'https://dl.ucsc.cmb.ac.lk/jspui/handle/123456789/4193',
   pdf:'https://dl.ucsc.cmb.ac.lk/jspui/bitstream/123456789/4193/1/2014CS042.pdf',
-  abstract:'How does a climbing plant find a support and wrap around it? I used time-lapse observations and measurements to model how a growing stem bends and twists. The simulation uses position-based dynamics and contact with supports to reproduce twining in real time.',
 };
 
 export const news = [

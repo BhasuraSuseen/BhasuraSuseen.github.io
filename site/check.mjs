@@ -19,7 +19,20 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 assert.equal(pages.size,projects.length+2);
 const home=pages.get('/');
 assert.equal((await read('/round-15.svg')).match(/<circle /g)?.length,15);
-assert.equal((await read('/mark.svg')).match(/<circle /g)?.length,3+6+15);
+const logo=await read('/mark.svg');
+const radii=[...logo.matchAll(/<circle [^>]*r="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(radii.length,3+6+15);
+assert.equal(new Set(radii).size,1);
+assert.doesNotMatch(logo,/fill="(?!none)/);
+assert.ok(home.includes(logo));
+assert.doesNotMatch(home,/Bamboo Hop|id="play"/);
+const thesisPage=pages.get('/technical/2_technical/');
+const entry=home.split('id="twining-thesis"')[1].split('</article>')[0];
+assert.ok(entry.includes('<h3><a href="/technical/2_technical/">'));
+assert.ok(entry.includes('<strong>Bhasura S. Gunawardhana</strong>'));
+const abstract=entry.split('<summary>Abstract</summary>')[1].split('</details>')[0];
+assert.equal(abstract.match(/<p>/g)?.length,3);
+assert.ok(abstract.length>1700&&thesisPage.includes(abstract));
 const dots=[...home.matchAll(/data-id="([^"]+)" data-kind="([^"]+)"/g)];
 assert.equal(new Set(dots.map(m=>m[1])).size,dots.length);
 const dotIds=dots.map(m=>m[1]);
@@ -36,7 +49,7 @@ const included=projects.map(p=>p[0]).filter(id=>!['m6','m11','m18'].includes(id)
 assert.deepEqual(dots.filter(m=>m[2].includes('Projects')).map(m=>m[1]).sort(),included.sort());
 assert.equal([...home.matchAll(/<a href="([^"]+)" data-group=/g)].length,projects.length);
 for(const tag of ['Conference','Thesis']) assert.ok(home.includes(`<span>${tag}</span>`));
-for(const file of ['bamboo.js','open-sans.woff2']) assert.ok((await stat('_site/'+file)).size);
+assert.ok((await stat('_site/open-sans.woff2')).size);
 for (const [path,html] of pages) {
   for (const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url=new URL(ref,origin+path);

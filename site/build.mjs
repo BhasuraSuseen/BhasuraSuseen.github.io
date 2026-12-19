@@ -39,7 +39,16 @@ async function project([id,year,title,type,group,summary,short]) {
   const [,front,content]=source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   const {img,redirect}=parse(front);
   let figure=0, video=0;
-  const text=content.replace(/<div class="col-sm[^"]*">\s*<\/div>/g,'').replace(/<!--[\s\S]*?-->/g,'')
+  // Use the author's original thesis text for both the project and Publications.
+  let abstract;
+  let bodySource=content;
+  if(id==='t2'){
+    const match=content.match(/<b>Thesis Abstract<\/b><br>([\s\S]*?)<\/div>/);
+    if(!match) throw Error('Missing thesis abstract in '+slug);
+    abstract=match[1].trim().split(/\r?\n\s*\r?\n/).map(p=>p.replace(/\s+/g,' ').trim());
+    bodySource=content.replace(match[0],`<h2>Thesis abstract</h2>${abstract.map(p=>`<p>${escape(p)}</p>`).join('')}</div>`);
+  }
+  const text=bodySource.replace(/<div class="col-sm[^"]*">\s*<\/div>/g,'').replace(/<!--[\s\S]*?-->/g,'')
     .replace(/{% include figure\.html path="([^"]+)"[^%]*%}/g,(_,path)=>{
       path=path.replace('kapai.jpg','kapai.png');
       const file=path.split('/').pop().split('.')[0];
@@ -51,7 +60,8 @@ async function project([id,year,title,type,group,summary,short]) {
   if (text.includes('{%')) throw Error('Unsupported include in '+slug);
   const body=`<article class="detail">
     <a class="return" href="/#portfolio">${icon('arrow')} Projects</a>
-    <p class="eyebrow">${escape(type)} · ${year}</p><h1>${escape(title)}</h1>${distinction(id)}
+    <p class="eyebrow">${escape(type)} · ${year}</p><div class="title-line"><h1>${escape(title)}</h1>${distinction(id)}</div>
+    ${id==='t2'?`<p class="byline">${thesis.author}</p>`:''}
     <p class="summary">${escape(summary)}</p>
     ${id==='t2'?`<a class="out" href="${thesis.url}">Read the thesis at UCSC ${icon('external')}</a>`:''}
     ${redirect?`<a class="out" href="${redirect}">View ${id==='m22'?'film and credits':'on Behance'} ${icon('external')}</a>`:''}
@@ -63,7 +73,7 @@ async function project([id,year,title,type,group,summary,short]) {
   const photo='/media/'+id+'.webp';
   await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,
     schema:{'@type':'CreativeWork',name:title,award:recognition[id],description:summary,creator:{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
-  return {id,year,title,type,group,short,img,url};
+  return {id,year,title,type,group,short,img,url,abstract};
 }
 
 async function cv(){
@@ -88,7 +98,7 @@ async function cv(){
 await mkdir('_site/assets',{recursive:true});
 await save('/mark.svg',die);
 await save('/round-15.svg',round15);
-for (const file of ['style.css','home.js','bamboo.js']) await copyFile('site/'+file,'_site/'+file);
+for (const file of ['style.css','home.js']) await copyFile('site/'+file,'_site/'+file);
 await cp('site/marks','_site/marks',{recursive:true});
 const font='node_modules/@fontsource-variable/open-sans/';
 await copyFile(font+'files/open-sans-latin-wght-normal.woff2','_site/open-sans.woff2');

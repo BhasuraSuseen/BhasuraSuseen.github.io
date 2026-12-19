@@ -1,8 +1,20 @@
+import { die } from './brand.mjs';
 import { name, origin, email, pdf, github, scholar, linkedin, recognition } from './content.mjs';
 
 export const escape = str => String(str).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-export function distinction(id) {
-  return recognition[id]?`<strong class="distinction">${icon('medal')}${escape(recognition[id])}</strong>`:'';
+const awardLabels={
+  t1:['Epic MegaGrant','MegaGrant'],
+  m8:['Spiralation selection','Spiralation'],
+  t12:['Imagine Cup · 1st runner-up','1st runner-up'],
+  m9:['Imagine Cup finalist','Finalist'],
+  m7:['Imagine Cup · 2nd runner-up','2nd runner-up'],
+  m5:['Best Direction & Script · 4 awards','4 awards']
+};
+export function distinction(id,compact=false) {
+  const full=recognition[id];
+  if(!full)return '';
+  const text=compact?awardLabels[id].map(label=>`<span>${escape(label)}</span>`).join(''):escape(full);
+  return `<strong class="distinction" title="${escape(full)}" aria-label="${escape(full)}">${icon('medal')}${text}</strong>`;
 }
 const paths = {
   medal:'<circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8"/>',
@@ -44,16 +56,16 @@ export function layout({title,description,url,body,photo='/media/portrait-15.web
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
 <link rel="icon" href="/round-15.svg">
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=6">
+<link rel="stylesheet" href="/style.css?v=7">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script src="/home.js?v=6" defer></script>':''}
+${home?'<script src="/home.js?v=7" defer></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/#about" aria-label="${name} home"><img src="/mark.svg?v=5" width="42" height="46" alt=""></a>
+    <a class="brand" href="/#about" aria-label="${name} home">${die}<span>BG<span>.</span></span></a>
     <nav aria-label="Sections">${nav.map(([id,label])=>`<a href="${home?'':'/'}#${id}"${!home&&url!='/cv/'&&id==='portfolio'?' aria-current="location"':''}>${label}</a>`).join('')}</nav>
     <a class="cv" href="${url==='/cv/'?pdf:'/cv/'}">${icon('file')} ${url==='/cv/'?'PDF':'CV'} ${icon('external')}</a>
   </div>
