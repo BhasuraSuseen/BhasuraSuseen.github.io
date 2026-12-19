@@ -119,16 +119,6 @@ copy.onclick=async()=>{
 
 }
 
-const play=$('#play');
-play.hidden=false;
-play.onclick=async()=>{
-  play.disabled=true;
-  try {
-    const game=await import('/bamboo.js?v=2');
-    game.openGame();
-  } finally {play.disabled=false;}
-};
-
 const aliases={ '#cv':'/cv/', '#technical':'#portfolio', '#projects':'#portfolio', '#papers':'#publications' };
 function followAlias() {
   const dest=aliases[location.hash];

@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 116" fill="none" stroke-linejoin="round">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 116" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.9">
   <title>Three, six and fifteen</title>
-  <path fill="#161418" stroke="#161418" stroke-width="5" d="M52 3 100 29V86L52 113 4 86V29Z"/>
-  <path fill="#b509ac" stroke="#b509ac" stroke-width="5" d="M52 55 100 29V86L52 113Z"/>
-  <path fill="white" stroke="#161418" stroke-width="5" d="M52 3 100 29 52 55 4 29Z"/>
-  <g stroke="#161418" stroke-width="6.8" transform="matrix(.48 .26 -.48 .26 52 3)">
-    <circle cx="24" cy="76" r="9"/><circle cx="50" cy="50" r="9"/><circle cx="76" cy="24" r="9"/>
-  </g>
-  <g stroke="white" stroke-width="5.8" transform="matrix(.48 .26 0 .57 4 29)">
-    <circle cx="25" cy="23" r="8.6"/><circle cx="25" cy="52" r="8.6"/><circle cx="25" cy="81" r="8.6"/><circle cx="75" cy="23" r="8.6"/><circle cx="75" cy="52" r="8.6"/><circle cx="75" cy="81" r="8.6"/>
-  </g>
-  <g stroke="white" stroke-width="5.1" transform="matrix(.48 -.26 0 .57 52 55)">
-    <circle cx="50" cy="13" r="5.5"/><circle cx="66.05" cy="16.66" r="5.5"/><circle cx="78.93" cy="26.93" r="5.5"/><circle cx="86.07" cy="41.77" r="5.5"/><circle cx="86.07" cy="58.23" r="5.5"/><circle cx="78.93" cy="73.07" r="5.5"/><circle cx="66.05" cy="83.34" r="5.5"/><circle cx="50" cy="87" r="5.5"/><circle cx="33.95" cy="83.34" r="5.5"/><circle cx="21.07" cy="73.07" r="5.5"/><circle cx="13.93" cy="58.23" r="5.5"/><circle cx="13.93" cy="41.77" r="5.5"/><circle cx="21.07" cy="26.93" r="5.5"/><circle cx="33.95" cy="16.66" r="5.5"/><circle cx="50" cy="50" r="6.2"/>
+  <path d="M48 4.3Q52 2 56 4.3L96 27.4Q100 29.7 100 34.3V81.7Q100 86.3 96 88.6L56 111.7Q52 114 48 111.7L8 88.6Q4 86.3 4 81.7V34.3Q4 29.7 8 27.4Z"/>
+  <path d="M5 30.3 52 57.4 99 30.3M52 57.4V113"/>
+  <g stroke-width="4.4">
+    <g transform="matrix(.48 .277 -.48 .277 52 2)">
+      <circle cx="24" cy="76" r="5.5"/><circle cx="50" cy="50" r="5.5"/><circle cx="76" cy="24" r="5.5"/>
+    </g>
+    <g transform="matrix(.48 .277 0 .554 4 29.7)">
+      <circle cx="25" cy="24" r="5.5"/><circle cx="25" cy="50" r="5.5"/><circle cx="25" cy="76" r="5.5"/><circle cx="75" cy="24" r="5.5"/><circle cx="75" cy="50" r="5.5"/><circle cx="75" cy="76" r="5.5"/>
+    </g>
+    <g transform="matrix(.48 -.277 0 .554 52 57.4)">
+      <circle cx="50" cy="13" r="5.5"/><circle cx="66.05" cy="16.66" r="5.5"/><circle cx="78.93" cy="26.93" r="5.5"/><circle cx="86.07" cy="41.77" r="5.5"/><circle cx="86.07" cy="58.23" r="5.5"/><circle cx="78.93" cy="73.07" r="5.5"/><circle cx="66.05" cy="83.34" r="5.5"/><circle cx="50" cy="87" r="5.5"/><circle cx="33.95" cy="83.34" r="5.5"/><circle cx="21.07" cy="73.07" r="5.5"/><circle cx="13.93" cy="58.23" r="5.5"/><circle cx="13.93" cy="41.77" r="5.5"/><circle cx="21.07" cy="26.93" r="5.5"/><circle cx="33.95" cy="16.66" r="5.5"/><circle cx="50" cy="50" r="5.5"/>
+    </g>
   </g>
 </svg>
