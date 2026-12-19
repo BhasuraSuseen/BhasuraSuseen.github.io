@@ -53,10 +53,10 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <script type="module" src="/die.js?v=2"></script>
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/style.css?v=15">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script type="module" src="/home.js?v=12"></script>':''}
+${home?'<script type="module" src="/home.js?v=14"></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

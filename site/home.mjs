@@ -95,7 +95,7 @@ function gallery(items) {
         ${['All',...groups].map(t=>`<button aria-pressed="${t==='All'}"${t==='All'?' title="Shuffle all projects" aria-label="All projects, shuffle selection"':''}>${escape(t)}${t==='All'?icon('shuffle'):''}</button>`).join('')}
       </div>
     </div>
-    <div class="gallery">${mix(items,p=>p.group).map(p=>`<a href="${p.url}" data-group="${escape(p.group)}">
+    <div class="gallery">${mix(items,p=>p.group,p=>p.priority).map(p=>`<a href="${p.url}" data-group="${escape(p.group)}"${p.priority?' data-priority':''}>
       <div class="credits${typeof p.year==='string'?' term':''}"><time>${p.year}</time><div><div class="title-line"><h3>${escape(p.cardTitle||p.title)}</h3>${distinction(p.id,true)}</div>
         <span>${escape(p.type)} <i>—</i> ${escape(contributions[p.id])}</span></div>
       </div>

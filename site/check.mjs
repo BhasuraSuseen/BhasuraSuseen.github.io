@@ -1,5 +1,5 @@
 import { readFile, stat } from 'node:fs/promises';
-import {groups,mix} from './mix.js';
+import {groups,mix,isPriority} from './mix.js';
 import {pose} from './die.mjs';
 import assert from 'node:assert/strict';
 import { origin, projects, recognition } from './content.mjs';
@@ -21,12 +21,17 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 assert.equal(pages.size,projects.length+2);
 const home=pages.get('/');
 const category=p=>p[4];
+const priority=p=>isPriority(p[0],p[1]);
 for(let i=0;i<projects.length;i++){
-  const selection=mix(projects,category,i);
+  const selection=mix(projects,category,priority,i);
   assert.equal(new Set(selection).size,projects.length);
   assert.equal(category(selection[0]),'Research');
+  assert.ok(selection.slice(0,3).every(priority));
+  assert.ok(selection.slice(0,3).some(p=>p[0]==='t1'));
+  assert.ok(selection[0][1]>2024);
+  assert.ok(selection.slice(0,12).filter(priority).length===projects.filter(priority).length);
   assert.deepEqual(new Set(selection.slice(0,5).map(category)),new Set(groups));
-  assert.notEqual(selection[0],mix(projects,category,i+1)[0]);
+  assert.notEqual(selection[0],mix(projects,category,priority,i+1)[0]);
 }
 const profileLinks=home.split('<div class="socials">')[1].split('</div>')[0];
 assert.equal(profileLinks.match(/<a href=/g)?.length,5);
@@ -89,8 +94,12 @@ for(const [id,clips,figure] of [[7,['dYvGURpVhzA','t7hARhrQ5zU','SZcnO2lwDek','f
   assert.ok(project.includes('Fall 2025') && project.includes('Class project') && project.includes('class="team"'));
 }
 inOrder('vcim','m24','m25','m22','m23','m21','lab','m20');
-for(const [id,host] of [[24,'www.youtube-nocookie.com'],[25,'video.wixstatic.com']]){
+for(const [id,start,host] of [[24,3321,'www.youtube-nocookie.com'],[25,12,'video.wixstatic.com']]){
   const html=pages.get(`/myprojects/${id}_myproject/`);
+  assert.ok(html.includes(`href="https://www.youtube.com/watch?v=xtR808qezAM&amp;t=${start}s"`));
+  const frames=[...html.matchAll(/<a href="(\/assets\/img\/credits\/[^"]+)"><img loading="lazy"[^>]+src="\1"/g)];
+  assert.equal(frames.length,id===24?14:8);
+  assert.equal(new Set(frames.map(m=>m[1])).size,frames.length);
   assert.ok(html.includes('"contributor":{"@type":"Person"'));
   assert.ok(html.includes('Summer 2025') && html.includes(`data-player="https://${host}/`));
 }

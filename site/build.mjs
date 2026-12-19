@@ -1,3 +1,4 @@
+import {isPriority} from './mix.js';
 import {readFile,writeFile,copyFile,mkdir,cp} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {parse} from 'yaml';
@@ -93,7 +94,7 @@ async function project([id,year,title,type,group,summary,short]) {
   const photo='/media/feature-'+id+'.webp';
   await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,extra:passes?'<script src="/passes.js" defer></script>':demo||id==='m22'?'<script src="/player.js?v=3" defer></script>':'',
     schema:{'@type':'CreativeWork',name:title,award:recognition[id],description:summary,[contributor?'contributor':'creator']:team?team.map(person=>({'@type':'Person',name:person})):{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
-  return {id,year:date,title,cardTitle,type,group,short,img,url,abstract,advisors};
+  return {id,year:date,priority:isPriority(id,year),title,cardTitle,type,group,short,img,url,abstract,advisors};
 }
 
 async function cv(){

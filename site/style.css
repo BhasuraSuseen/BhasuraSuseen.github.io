@@ -546,3 +546,16 @@ footer svg{width:16px}
 .process .film-source{display:inline;margin:0;cursor:pointer}
 .source-credit{color:var(--grey);font-size:14px}
 .feature[data-shape=demo] video{aspect-ratio:2/1}
+.reel-link{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline;margin-bottom:18px;font-size:14px;font-weight:590}
+.reel-link time{color:var(--grey);font-weight:480}
+
+.end-credits{border-top:1px solid var(--line);margin-top:26px;padding-top:24px}
+.end-credits .frames{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  margin:15px calc(-1 * var(--inset)) 0
+}
+.end-credits a{display:block;background:black;cursor:zoom-in;align-content:center}
+.end-credits a:focus-visible{outline-offset:-3px}
+.end-credits .frames a:only-child{grid-column:1/-1}
+.end-credits img{aspect-ratio:16/9;object-fit:contain}
+@media(max-width:840px){.end-credits .frames{grid-template-columns:1fr}}
