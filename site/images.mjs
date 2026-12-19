@@ -14,10 +14,10 @@ export async function images(projects, gallery) {
   const dots = {paper};
   for (const p of projects) {
     dots[p.id] = p.img;
-    await thumb(p.img,p.id,780,480);
+    await thumb(p.img,p.id,780,480,p.id==='m25'?{fit:'contain',background:'black'}:{});
   }
   for (const [id,source] of Object.entries(dots)) {
-    const options=id==='m22'?{position:'left'}:id==='paper'?{position:'right'}:{};
+    const options=id==='m22'?{position:'left'}:id==='paper'||id==='m25'?{position:'right'}:{};
     await thumb(source,'dot-'+id,100,100,options);
   }
   for (const [path,id] of gallery) {
