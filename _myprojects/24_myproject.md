@@ -13,7 +13,7 @@ demos:
   <p>Frank brings a cinema robot to life and finds himself on the other side of its lens. The team shot live action against an Unreal Engine environment for Texas A&amp;M’s Summer Industry Course with Captiv Studios.</p>
   <p>As an Unreal pipeline technician and teaching assistant, I helped the crew troubleshoot the virtual production setup. I also worked on technical visualization tools and taught workshops on virtual scouting and capture.</p>
   <p><a class="film-source" href="https://www.youtube.com/watch?v=3_pLLLsm4MU">60-second cut and credits</a> · <a class="film-source" href="https://www.youtube.com/watch?v=RX20mEfjiuk">Director’s cut</a></p>
-  <p class="source-credit">Poster frame from <a class="film-source" href="https://www.youtube.com/watch?v=3_pLLLsm4MU&amp;t=52s">Final Cut’s The Experiment at 0:52</a>.</p>
+  <p class="source-credit">Poster frame from <a class="film-source" href="https://www.youtube.com/watch?v=3_pLLLsm4MU&amp;t=55s">Final Cut’s The Experiment at 0:55</a>.</p>
 </section>
 
 <section class="end-credits" aria-labelledby="credits-title">
