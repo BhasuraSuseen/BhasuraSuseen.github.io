@@ -13,11 +13,11 @@
   contents:
     - title: "PhD in Visual Computing & Interactive Media"
       institution: "Texas A&M University — College Station, TX, USA"
-      year: "Aug 2025 - Present"
-      maindescription: "GPA 4.0/4.0 (Expected Graduation May 2028)"
+      year: "Fall 2025 - Present"
+      maindescription: "GPA 4.0/4.0 (Expected Graduation Spring 2028)"
     - title: "MS in Computer Science"
       institution: "University of Houston — TX, USA"
-      year: "Aug 2022 - Aug 2024"
+      year: "Fall 2022 - Summer 2024"
       maindescription: "GPA 3.934/4.0"
     - title: "BS in Computer Science"
       institution: "University of Colombo School of Computing (UCSC) — Colombo 07, Sri Lanka"
@@ -42,7 +42,7 @@
 - title: Publications
   type: list
   contents:
-    - 'Gunawardhana, B.S., Zhang, Y., Sun, Q. and Deng, Z., 2024, October. <a href="https://bhasurasuseen.github.io/publications/">Toward User-Aware Interactive Virtual Agents: Generative Multi-Modal Agent Behaviors in VR</a>. In 2024 IEEE International Symposium on Mixed and Augmented Reality (ISMAR) (pp. 1068-1077). IEEE.'
+    - 'Gunawardhana, B.S., Zhang, Y., Sun, Q. and Deng, Z., 2024. <a href="https://bhasurasuseen.github.io/publications/">Toward User-Aware Interactive Virtual Agents: Generative Multi-Modal Agent Behaviors in VR</a>. In 2024 IEEE International Symposium on Mixed and Augmented Reality (ISMAR) (pp. 1068-1077). IEEE.'
     - 'Bhasura S. Gunawardhana. <a href="/technical/2_technical/">Simulation of Climbing Plants with Twining Behaviour</a>. BSc (Hons) thesis, University of Colombo School of Computing, January 2019.'
 
 - title: Research Experience
@@ -50,14 +50,14 @@
   contents:
     - title: "Research Assistant — Virtual Production Institute"
       institution: "College of Performance, Visualization & Fine Arts, Texas A&M University"
-      year: "Aug 2024 - Present"
+      year: "Fall 2024 - Present"
       description:
-        - "VVAI Lab (Jan 2025 - Present): Developing a Mixed Reality Digital Twin Framework for Training, Accessibility, and Pipeline Optimization in Virtual Production."
+        - "VVAI Lab (Spring 2025 - Present): Developing a Mixed Reality Digital Twin Framework for Training, Accessibility, and Pipeline Optimization in Virtual Production."
         - "Assisted Summer Industry Course (SIC) 2025 by troubleshooting technical problems related to the Unreal Engine pipeline. Developed TechViz tools. Conducted mini workshops on Virtual Scouting, Virtual Camera, Motion and Facial Capture."
         - "Assisted in building and configuring the initial virtual production stages for VPI, including ICVFX workflows with a large LED volume, cinema cameras, motion tracking systems, and real-time rendering software."
     - title: "VR Agent Conversation Animation Synthesis"
       institution: "University of Houston — TX, USA"
-      year: "Aug 2022 - Aug 2024"
+      year: "Fall 2022 - Summer 2024"
       description:
         - "Captured multimodal conversation data including full-body VICON motion capture, eye tracking, speech audio, and video."
         - "Developed an Unreal Engine and LLM based VR conversation agent system."
@@ -104,8 +104,8 @@
     - title: "Instructional Assistant (IA) — Computer Science and Programming (COSC 1336)"
       institution: "University of Houston, TX, USA"
       year: "Fall 2022"
-    - title: "Visiting Lecturer — Game Designing (MI 5015)"
-      institution: "Academy of Design, Colombo, Sri Lanka (affiliated with Northumbria University, Newcastle, UK)"
+    - title: "AOD visiting lecturer — Game Design (MI 5015)"
+      institution: "Academy of Design (AOD), Colombo, Sri Lanka (affiliated with Northumbria University, Newcastle, UK)"
       year: "Feb 2020 - July 2020"
 
 - title: Work Experience

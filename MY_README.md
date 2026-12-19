@@ -18,4 +18,4 @@ Run `npm ci`, `npm run build`, then `npm test`. Serve the resulting directory wi
 
 ## Visual identity
 
-The die and its circular face come from `site/brand.mjs`. The build emits `/mark.svg` and `/round-15.svg`. The headshot is a square crop of assets/img/prof_pic.jpg. Adjust the crop in site/images.mjs.
+The die and its matching `/mark.svg` favicon come from `site/brand.mjs`. The shared projection in `site/die.mjs` also animates the header when motion is enabled. Portrait layouts in `site/project.mjs` use the project’s existing figures as a collage. The headshot is a square crop of assets/img/prof_pic.jpg. Adjust the crop in site/images.mjs.

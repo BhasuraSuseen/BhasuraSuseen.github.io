@@ -281,7 +281,7 @@ footer svg{width:16px}
   .bar{grid-template-columns:1fr 1fr;grid-template-rows:44px 1fr}
   nav{grid-column:1/-1;grid-row:2;gap:0;justify-content:space-between;font-size:clamp(12px,3.4vw,14px)}
   .brand{font-size:24px;gap:6px}
-  .brand svg{width:35px;stroke-width:.68}
+  .brand svg{width:35px}
   .cv{font-size:13px;padding:4px 12px}
   .cv svg:first-child{display:block}
   #about{padding:12px 0;grid-template-columns:22% 1fr;column-gap:4%}
@@ -301,7 +301,7 @@ footer svg{width:16px}
   .controls{gap:6px;font-size:13px}
   .select{margin-right:4px}
   .resume article{grid-template-columns:1fr;gap:5px}
-  #updates li{grid-template-columns:82px 1fr;font-size:13px}
+  #updates li{grid-template-columns:90px 1fr;font-size:13px}
   #updates time{font-size:11.5px}
   .paper{grid-template-columns:80px minmax(0,1fr);gap:11px}
   .paper img{height:66px}
@@ -374,7 +374,7 @@ footer svg{width:16px}
   #about{padding-block:9px}
   .bio{margin-top:6px}
   #main #news,#main #publications{padding-block:7px}
-  #updates li{grid-template-columns:69px 1fr}
+  #updates li{grid-template-columns:83px 1fr}
   #updates time{font-size:11px}
   #news .heading,#publications .heading{margin-bottom:4px}
   .paper{grid-template-columns:58px minmax(0,1fr);gap:8px}
@@ -408,4 +408,45 @@ footer svg{width:16px}
   .intro{align-self:start}
   #about{grid-template-columns:19% 1fr;column-gap:3%}
   .portrait{align-self:center}
+}
+
+/* Preserve the whole portrait beside its studies or an enlarged detail. */
+.feature[data-shape=collage]{
+  --height:min(71vw,100svh - var(--bar) - var(--project-bar,54px));
+  --original:calc(var(--height) * .7);
+}
+.collage{
+  height:var(--height);display:grid;gap:3px;
+  grid-template-columns:1fr var(--original);grid-template-rows:minmax(0,1fr);
+  grid-template-areas:"detail original";
+}
+.collage>*{min-width:0;min-height:0;overflow:hidden}
+.collage .original{grid-area:original}
+.collage img{height:100%;object-fit:cover}
+.collage .original img{object-fit:contain}
+.collage a:focus-visible{outline-offset:-3px}
+.figure-study [aria-hidden] img{object-position:50% 34%;transform:scale(1.48);transform-origin:47% 40%}
+.poster [aria-hidden] img{object-position:50% 66%;transform:scale(1.3);transform-origin:50% 60%}
+.collage.sketches{grid-template-columns:1fr 1fr;grid-template-areas:"original detail"}
+.sketches .original img{object-fit:cover}
+.watercolor{
+  grid-template-columns:1fr calc(var(--height) * .8) 1fr;
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  grid-template-areas:"detail original upper" "detail original lower";
+}
+.watercolor a:nth-child(2){grid-area:detail}
+.collage+.feature-caption{right:auto;width:calc(100% - var(--original));padding:clamp(16px,2.8vw,54px)}
+.sketches+.feature-caption{width:50%}
+.watercolor+.feature-caption{width:calc(50% - var(--height) * .4);padding:2vw}
+.watercolor+.feature-caption h1{font-size:clamp(20px,2.6vw,56px)}
+@media(max-width:760px){
+  .feature[data-shape=collage]{--project-bar:68px}
+}
+@media(max-aspect-ratio:1/1){
+  .feature[data-shape=collage]{--height:min(184vw,100svh - var(--bar) - 68px)}
+  .collage{grid-template-columns:1fr;grid-template-rows:3fr 1fr;grid-template-areas:"original" "detail"}
+  .collage.sketches{grid-template-columns:1fr;grid-template-rows:1fr 1fr;grid-template-areas:"original" "detail"}
+  .watercolor{grid-template-columns:repeat(3,1fr);grid-template-areas:"original original original" "detail upper lower"}
+  .collage+.feature-caption{width:100%;padding:var(--pad)}
+  .collage+.feature-caption:before{inset:-35% 0 0}
 }

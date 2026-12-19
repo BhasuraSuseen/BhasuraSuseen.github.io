@@ -1,4 +1,5 @@
 import { readFile, stat } from 'node:fs/promises';
+import {pose} from './die.mjs';
 import assert from 'node:assert/strict';
 import { origin, projects, recognition } from './content.mjs';
 
@@ -26,15 +27,36 @@ assert.ok(home.includes('Department of Visualization (VizLab)'));
 const intro=home.split('<div class="bio">')[1].split('<details>')[0].replace(/<[^>]+>/g,'');
 assert.ok(intro.includes('AI and multimodal XR interaction can translate human intent into the motion and behavior of virtual and physical agents'));
 assert.ok(intro.includes('computer-supported cooperative work (CSCW) in XR'));
-assert.equal((await read('/round-15.svg')).match(/<circle /g)?.length,15);
-const logo=await read('/mark.svg');
-const radii=[...logo.matchAll(/<circle [^>]*r="([^"]+)"/g)].map(m=>m[1]);
-assert.equal(radii.length,3+6+15);
-assert.equal(new Set(radii).size,1);
-assert.equal(logo.match(/stroke-width=/g)?.length,1);
-assert.equal(logo.match(/<path /g)?.length,1);
-assert.doesNotMatch(logo,/fill="(?!none)/);
-assert.ok(home.includes(logo));
+for(let turn=0;turn<3;turn++){
+  assert.deepEqual(pose(turn,1).visible,pose((turn+1)%3,0).visible);
+  assert.equal(Object.keys(pose(turn,.5).visible).length,3);
+}
+const favicon=await read('/mark.svg');
+const logo=home.split('class="brand"')[1].split('</svg>')[0];
+for(const svg of [logo,favicon]){
+  const patterns=[...svg.matchAll(/<g data-face="(\d+)" ([^>]+)>(.*?)<\/g>/g)];
+  assert.deepEqual(patterns.filter(m=>m[2].includes('transform')).map(m=>Number(m[1])),[12,15,18]);
+  for(const [,number,,face] of patterns){
+    const rings=[...face.matchAll(/<circle (cx="[^"]+" cy="[^"]+") r=".105"/g)];
+    const centers=[...face.matchAll(/<circle (cx="[^"]+" cy="[^"]+") r=".037"/g)];
+    assert.equal(rings.length,Number(number));
+    assert.deepEqual(rings.map(m=>m[1]),centers.map(m=>m[1]));
+  }
+  assert.equal(svg.match(/<path /g)?.length,1);
+}
+assert.ok(home.includes('AOD visiting lecturer'));
+assert.ok(home.includes('MSc graduation'));
+assert.ok(home.includes('Summer 2024'));
+for(const html of [home,pages.get('/cv/')]){
+  assert.doesNotMatch(html, /\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w* 202[3-9]/);
+  assert.ok(html.includes('Fall 2025'));
+}
+for(const [id,count] of [[6,2],[11,2],[14,2],[18,4]]){
+  const html=pages.get(`/myprojects/${id}_myproject/`);
+  assert.ok(html.includes('data-shape="collage"'));
+  assert.equal(html.split('class="collage ')[1].split('class="feature-caption"')[0].match(/<img /g).length,count);
+  assert.ok(!html.includes('class="figure"'));
+}
 assert.doesNotMatch(home,/Bamboo Hop|id="play"/);
 const thesisPage=pages.get('/technical/2_technical/');
 const entry=home.split('id="twining-thesis"')[1].split('</article>')[0];
@@ -64,6 +86,8 @@ assert.ok((await stat('_site/open-sans.woff2')).size);
 assert.ok(home.includes('VGSA PhD representative'));
 assert.ok(pages.get('/cv/').includes('Visualization Graduate Student Association'));
 for (const [path,html] of pages) {
+  assert.ok(html.includes('href="/mark.svg"'),path);
+  assert.ok(html.includes('src="/die.js"'),path);
   if(path!=='/'&&path!=='/cv/'){
     assert.match(html,/<div class="feature( film)?" data-shape=/,path);
     const caption=html.split('class="feature-caption"')[1].split('class="overview"')[0];

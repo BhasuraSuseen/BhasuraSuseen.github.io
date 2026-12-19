@@ -19,7 +19,24 @@ function projectLinks(id){
   </div>`;
 }
 
-export async function opening({id,title,type,year,img,video,summary}){
+export const collages={
+  m6:'sketches',m18:'watercolor',m11:'figure-study',m14:'poster'
+};
+
+function collage(id,picture,url,studies){
+  const extra=studies.map(({path,file},i)=>{
+    const alt=id==='m6'?'Graphite study of the nose':`Crystal Dreams, process study ${i+1}`;
+    return `<a href="/${path}"><img src="/media/${file}.webp" alt="${alt}"></a>`;
+  });
+  // A single sheet pairs its complete composition with a magnified detail.
+  if(!extra.length)extra.push(`<div aria-hidden="true">${picture}</div>`);
+  return `<div class="collage ${collages[id]}">
+    <a class="original" href="${escape(url)}">${picture}</a>
+    ${extra.join('')}
+  </div>`;
+}
+
+export async function opening({id,title,type,year,img,video,summary,studies}){
   const name=escape(title);
   const image=sharp(img).rotate();
   const base=`/media/feature-${id}`;
@@ -34,15 +51,15 @@ export async function opening({id,title,type,year,img,video,summary}){
   // Pick a matching scrim from a small luminance sample of the original artwork.
   const sample=await image.clone().resize(24,16,{fit:'fill'}).greyscale().raw().toBuffer();
   const light=sample.reduce((sum,v)=>sum+v,0)/sample.length>166;
-  const shape=video?'landscape':width/height>2?'wide':width/height<1.56?'tall':'landscape';
+  const shape=collages[id]?'collage':video?'landscape':width/height>2?'wide':width/height<1.56?'tall':'landscape';
   const play=`<span class="play-mark"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg></span>`;
   return `<div class="project-head">
       <p>${year} &nbsp; / &nbsp; ${escape(type)} &nbsp; — &nbsp; ${escape(contributions[id])}</p>
       ${projectLinks(id)}
     </div>
     <div class="feature${video?' film':''}" data-shape="${shape}" data-tone="${light?'light':'dark'}">
-      <a href="${escape(url)}" ${player?`class="watch" data-player="${escape(player)}"`:''}
-         aria-label="${player?'Play':'Open full-resolution image of'} ${name}">${picture}${player?play:''}</a>
+      ${collages[id]?collage(id,picture,url,studies):`<a href="${escape(url)}" ${player?`class="watch" data-player="${escape(player)}"`:''}
+         aria-label="${player?'Play':'Open full-resolution image of'} ${name}">${picture}${player?play:''}</a>`}
       <div class="feature-caption">
         <div class="title-line"><h1>${name}</h1>${distinction(id)}</div>
         <p class="summary">${escape(summary)}</p>

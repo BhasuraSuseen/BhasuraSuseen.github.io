@@ -1,29 +1,35 @@
-const circle=(x,y,r,thin=false)=>`<circle ${thin?'vector-effect="non-scaling-stroke" ':''}cx="${+x.toFixed(2)}" cy="${+y.toFixed(2)}" r="${r}"/>`;
-function roundFace(radius,spacing,thin=false){
-  return Array.from({length:14},(_,i)=>{
-    const angle=i*Math.PI/7;
-    return circle(50+spacing*Math.sin(angle),50-spacing*Math.cos(angle),radius,thin);
-  }).join('')+circle(50,50,radius,thin);
+import {pose} from './die.mjs';
+
+const grid=(xs,ys)=>xs.flatMap(x=>ys.map(y=>[x,y]));
+const diagonal=[-.55,0,.55].map(x=>[x,x]);
+const corners=grid([-.72,.72],[-.72,.72]);
+const patterns={
+  18:grid([-.61,0,.61],[-.775,-.465,-.155,.155,.465,.775]),
+  15:[[0,0],...Array.from({length:14},(_,i)=>[.775*Math.sin(i*Math.PI/7),.775*Math.cos(i*Math.PI/7)])],
+  12:corners.flatMap(([x,y])=>[[x,y],[x*.55,y],[x,y*.55]]),
+  9:[...corners,[0,0],[0,-.33],[0,.33],[-.33,0],[.33,0]],
+  6:grid([-.6,.6],[-.6,0,.6]),
+  3:diagonal
+};
+
+function logo(icon){
+  const {visible,outline}=pose();
+  const thin=icon?'':' vector-effect="non-scaling-stroke"';
+  const groups=Object.entries(patterns).map(([number,points])=>{
+    if(icon&&!visible[number])return '';
+    const circles=points.map(([x,y])=>{
+      const xy=`cx="${+x.toFixed(4)}" cy="${+y.toFixed(4)}"`;
+      return `<circle ${xy} r=".105"${thin}/><circle ${xy} r=".037" stroke="none" fill="currentColor"/>`;
+    });
+    const transform=visible[number]?`transform="${visible[number]}"`:'style="display:none"';
+    return `<g data-face="${number}" ${transform} stroke-width="${icon ? .073 : .61}">${circles.join('')}</g>`;
+  });
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${icon?'':'width="42" height="47" aria-hidden="true" '}viewBox="-52 -58 104 116" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  ${icon?'<style>@media(prefers-color-scheme:dark){svg{color:white}}</style>':''}
+  <path d="${outline}" stroke-width="${icon?3.4:.8}"${thin}/>
+  ${groups.join('')}
+</svg>`;
 }
 
-export const round15=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#141216" stroke-width="4.8">
-  <style>@media(prefers-color-scheme:dark){svg{stroke:#fff}}</style>
-  ${roundFace(5.5,37)}
-</svg>`;
-
-// Draw each edge once. Keep one line weight through the isometric transforms.
-const radius=5.15;
-const pip=(x,y)=>circle(x,y,radius,true);
-export const die=`<svg xmlns="http://www.w3.org/2000/svg" width="42" height="47" viewBox="0 0 104 116" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width=".76">
-  <title>Three, six and fifteen</title>
-  <path vector-effect="non-scaling-stroke" d="M48 4.3Q52 2 56 4.3L96 27.4Q100 29.7 100 34.3V81.7Q100 86.3 96 88.6L56 111.7Q52 114 48 111.7L8 88.6Q4 86.3 4 81.7V34.3Q4 29.7 8 27.4ZM5 30.3 52 57.4 99 30.3M52 57.4V112.85"/>
-  <g transform="matrix(.48 .277 -.48 .277 52 2)">
-    ${[24,50,76].map(x=>pip(x,100-x)).join('')}
-  </g>
-  <g transform="matrix(.48 .277 0 .554 4 29.7)">
-    ${[25,75].map(x=>[24,50,76].map(y=>pip(x,y)).join('')).join('')}
-  </g>
-  <g transform="matrix(.48 -.277 0 .554 52 57.4)">
-    ${roundFace(radius,39,true)}
-  </g>
-</svg>`;
+export const die=logo(false);
+export const favicon=logo(true);

@@ -1,12 +1,12 @@
 import {readFile,writeFile,copyFile,mkdir,cp} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {parse} from 'yaml';
-import {opening,address} from './project.mjs';
+import {opening,address,collages} from './project.mjs';
 import {layout,escape,icon} from './layout.mjs';
 import {name,origin,projects,pdf,description,scholar,thesis,recognition} from './content.mjs';
 import {images} from './images.mjs';
 import {homepage} from './home.mjs';
-import {die,round15} from './brand.mjs';
+import {favicon} from './brand.mjs';
 
 const read = file=>readFile(file,'utf8');
 async function save(path,body) {
@@ -40,6 +40,7 @@ async function project([id,year,title,type,group,summary,short]) {
   const [,front,content]=source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   const {img,redirect}=parse(front);
   let figure=0, video=0;
+  const studies=[];
   // Use the author's original thesis text for both the project and Publications.
   let abstract,advisors;
   let bodySource=content;
@@ -63,13 +64,17 @@ async function project([id,year,title,type,group,summary,short]) {
       if(path===img&&!demo)return '';
       const file=path.split('/').pop().split('.')[0];
       gallery.set(path,file);
+      if(collages[id]){
+        studies.push({path,file});
+        return '';
+      }
       return `<a class="figure" href="/${path}"><img loading="lazy" src="/media/${file}.webp" alt="${escape(title)}, figure ${++figure}"></a>`;
     })
     .replace(/<iframe[^>]*src="([^"]+)"[^>]*>/g,(_,src)=>`<iframe title="${escape(title)} video ${++video}" src="${src.replace('www.youtube.com','www.youtube-nocookie.com')}" loading="lazy" allowfullscreen>`)
     .replace(/Engnine/g,'Engine').replace(/Desing/g,'Design').replace(/Premire/g,'Premiere').replace(/integraion/g,'integration');
   if (text.includes('{%')) throw Error('Unsupported include in '+slug);
   const body=`<article class="detail">
-    ${await opening({id,title,type,year,img,video:demo,summary})}
+    ${await opening({id,title,type,year,img,video:demo,summary,studies})}
     <div class="overview">
     ${id==='t2'?`<p class="byline">${thesis.author}</p>`:''}
     ${id==='t2'?`<a class="out" href="${thesis.url}">Read the thesis at UCSC ${icon('external')}</a>`:''}
@@ -105,8 +110,8 @@ async function cv(){
 }
 
 for(const dir of ['assets','media']) await mkdir('_site/'+dir,{recursive:true});
-await save('/mark.svg',die);
-await save('/round-15.svg',round15);
+await save('/mark.svg',favicon);
+await copyFile('site/die.mjs','_site/die.js');
 for (const file of ['style.css','home.js','player.js']) await copyFile('site/'+file,'_site/'+file);
 await cp('site/marks','_site/marks',{recursive:true});
 const font='node_modules/@fontsource-variable/open-sans/';
@@ -123,7 +128,7 @@ await cv();
 for(const [alias,target] of Object.entries({publications:'#publications',technical:'#portfolio',portfolio:'#portfolio',projects:'#portfolio',contact:'#about',news:'#news',teaching:'cv/#teaching-experience',repositories:'#portfolio'})){
   await save('/'+alias+'/index.html',`<!doctype html><html lang="en"><meta charset="utf-8"><title>${name}</title><link rel="canonical" href="${origin}/${target}"><meta http-equiv="refresh" content="0; url=/${target}"><a href="/${target}">Continue to ${name}</a></html>`);
 }
-await save('/404.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page missing | ${name}</title><link rel="stylesheet" href="/style.css"><main class="wrap detail"><h1>Page not found</h1><a class="return" href="/">Return to ${name}’s homepage</a></main></html>`);
+await save('/404.html',`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page missing | ${name}</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><main class="wrap detail"><h1>Page not found</h1><a class="return" href="/">Return to ${name}’s homepage</a></main></html>`);
 await save('/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(path=>`<url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>`);
 await save('/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
 await save('/llms.txt',`# ${name}
