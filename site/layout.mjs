@@ -44,10 +44,10 @@ export function layout({title,description,url,body,photo='/media/portrait-15.web
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
 <link rel="icon" href="/round-15.svg">
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=5">
+<link rel="stylesheet" href="/style.css?v=6">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script src="/home.js?v=5" defer></script>':''}
+${home?'<script src="/home.js?v=6" defer></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

@@ -22,6 +22,12 @@ assert.equal((await read('/round-15.svg')).match(/<circle /g)?.length,15);
 assert.equal((await read('/mark.svg')).match(/<circle /g)?.length,3+6+15);
 const dots=[...home.matchAll(/data-id="([^"]+)" data-kind="([^"]+)"/g)];
 assert.equal(new Set(dots.map(m=>m[1])).size,dots.length);
+const dotIds=dots.map(m=>m[1]);
+function inOrder(...ids) {
+  assert.deepEqual(dotIds.filter(id=>ids.includes(id)),ids);
+}
+inOrder('m22','m21','lab','m20');
+inOrder('msc','ta','t3','t4','uh');
 const awardIds=dots.filter(m=>m[2].includes('Awards')).map(m=>m[1]);
 assert.deepEqual(awardIds.sort(),Object.keys(recognition).sort());
 assert.equal(home.match(/class="distinction"/g)?.length,awardIds.length);

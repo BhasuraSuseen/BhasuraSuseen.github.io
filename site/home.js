@@ -17,7 +17,7 @@ function currentSection() {
 }
 const track=rail.querySelector('ol');
 const events=[...track.children];
-let visible=[];
+let visible=[], stops=[];
 function limits(){
   const max=rail.scrollWidth-rail.clientWidth;
   prev.disabled=rail.scrollLeft<=1;
@@ -28,19 +28,29 @@ function limits(){
 // Neighbouring events on opposite sides need only clear each other's stems.
 function pack(){
   const edge={top:0,bottom:0};
-  let cursor=0;
+  const lead=28, step=42;
+  let cursor=lead;
+  const viewport=rail.clientWidth;
+  stops=[0];
   visible=events.filter(item=>!item.hidden);
   const widths=visible.map(item=>item.offsetWidth);
   visible.forEach((item,i)=>{
     const side=item.classList.contains('top')?'top':'bottom';
     const x=Math.max(cursor,edge[side]);
+    // The right edge fades out. Start the next page with the first
+    // milestone that would be clipped, including its entire label.
+    if(x>stops.at(-1) && x+widths[i]>stops.at(-1)+viewport-25) stops.push(x);
     item.style.left=x+'px';
-    edge[side]=x+widths[i]+22;
-    cursor=x+60;
+    edge[side]=x+widths[i]+18;
+    cursor=x+step;
   });
   track.classList.add('packed');
-  track.style.width=Math.max(0,Math.max(edge.top,edge.bottom)-14)+'px';
-  track.style.setProperty('--line-end',Math.max(0,cursor-38)+'px');
+  const width=Math.max(0,Math.max(edge.top,edge.bottom)-10);
+  track.style.width=width+'px';
+  const end=Math.max(0,width-viewport);
+  stops=stops.filter(x=>x<end);
+  stops.push(end);
+  track.style.setProperty('--line-end',Math.max(0,cursor-step+22)+'px');
   limits();
 }
 function filterTimeline(){
@@ -49,9 +59,9 @@ function filterTimeline(){
   pack();
 }
 function move(direction){
-  const target=rail.scrollLeft+direction*rail.clientWidth*.8;
-  const positions=visible.map(el=>el.offsetLeft);
-  const left=direction>0?positions.find(x=>x>=target)??rail.scrollWidth:positions.findLast(x=>x<=target)??0;
+  const current=rail.scrollLeft;
+  const left=direction>0 ? stops.find(x=>x>current+1)??stops.at(-1)
+                         : stops.findLast(x=>x<current-1)??0;
   rail.scrollTo({left,behavior:motion.matches?'instant':'smooth'});
 }
 $('.controls').hidden=false;
