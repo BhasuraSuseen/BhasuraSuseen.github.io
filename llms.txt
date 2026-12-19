@@ -1,6 +1,6 @@
 # Bhasura Suseen Gunawardhana
 
-> PhD student in Visual Computing & Interactive Media at Texas A&M University. Research in computer graphics, generative AI, mixed reality and virtual production.
+> PhD student in Visual Computing & Interactive Media at Texas A&M University. I study how creators direct virtual and physical embodied agents through speech, gesture and movement in the VVAI Lab with Dr. Wai Tong.
 
 ## Research
 
