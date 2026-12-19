@@ -1,1 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#101010"/><path d="M14 12h15q20 0 11 18q13 14-4 22H14zm10 8v7h7q7-3 0-7zm0 15v9h9q7-5 0-9z" fill="white" fill-rule="evenodd"/><circle cx="52" cy="48" r="5" fill="#d313cb"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 116" fill="none" stroke-linejoin="round">
+  <title>Three, six and fifteen</title>
+  <path fill="#161418" stroke="#161418" stroke-width="5" d="M52 3 100 29V86L52 113 4 86V29Z"/>
+  <path fill="#b509ac" stroke="#b509ac" stroke-width="5" d="M52 55 100 29V86L52 113Z"/>
+  <path fill="white" stroke="#161418" stroke-width="5" d="M52 3 100 29 52 55 4 29Z"/>
+  <g stroke="#161418" stroke-width="6.8" transform="matrix(.48 .26 -.48 .26 52 3)">
+    <circle cx="24" cy="76" r="9"/><circle cx="50" cy="50" r="9"/><circle cx="76" cy="24" r="9"/>
+  </g>
+  <g stroke="white" stroke-width="5.8" transform="matrix(.48 .26 0 .57 4 29)">
+    <circle cx="25" cy="23" r="8.6"/><circle cx="25" cy="52" r="8.6"/><circle cx="25" cy="81" r="8.6"/><circle cx="75" cy="23" r="8.6"/><circle cx="75" cy="52" r="8.6"/><circle cx="75" cy="81" r="8.6"/>
+  </g>
+  <g stroke="white" stroke-width="5.1" transform="matrix(.48 -.26 0 .57 52 55)">
+    <circle cx="50" cy="13" r="5.5"/><circle cx="66.05" cy="16.66" r="5.5"/><circle cx="78.93" cy="26.93" r="5.5"/><circle cx="86.07" cy="41.77" r="5.5"/><circle cx="86.07" cy="58.23" r="5.5"/><circle cx="78.93" cy="73.07" r="5.5"/><circle cx="66.05" cy="83.34" r="5.5"/><circle cx="50" cy="87" r="5.5"/><circle cx="33.95" cy="83.34" r="5.5"/><circle cx="21.07" cy="73.07" r="5.5"/><circle cx="13.93" cy="58.23" r="5.5"/><circle cx="13.93" cy="41.77" r="5.5"/><circle cx="21.07" cy="26.93" r="5.5"/><circle cx="33.95" cy="16.66" r="5.5"/><circle cx="50" cy="50" r="6.2"/>
+  </g>
+</svg>

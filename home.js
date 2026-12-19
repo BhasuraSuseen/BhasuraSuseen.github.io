@@ -114,7 +114,7 @@ play.hidden=false;
 play.onclick=async()=>{
   play.disabled=true;
   try {
-    const game=await import('/bamboo.js?v=1');
+    const game=await import('/bamboo.js?v=2');
     game.openGame();
   } finally {play.disabled=false;}
 };
