@@ -185,6 +185,8 @@ footer svg{width:16px}
 .watch+.feature-caption{padding-right:calc(90px + var(--pad))}
 .play-mark{position:absolute;z-index:2;right:var(--pad);bottom:var(--pad);display:grid;place-items:center;width:clamp(52px,5vw,82px);aspect-ratio:1;border-radius:50%;background:rgb(var(--tone) / .5);color:var(--text);border:1.5px solid;transition:background-color .2s,color .2s}
 .feature[data-shape=wide] .play-mark{top:var(--pad);bottom:auto}
+.feature.film img[src$="feature-m25.webp"]{object-fit:contain;object-position:center top;background:black}
+.feature:has(img[src$="feature-m25.webp"]) .feature-caption:before{inset:-15% 0 0}
 .feature.film img[src$="feature-t2.webp"]{object-position:center bottom}
 .watch:hover .play-mark,.watch:focus-visible .play-mark{background:var(--purple);color:white}
 .feature :is(video,iframe)+.feature-caption{position:static;color:var(--ink);padding:24px var(--inset) 0;pointer-events:auto}
