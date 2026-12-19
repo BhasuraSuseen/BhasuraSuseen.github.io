@@ -1,6 +1,6 @@
 # Bhasura Suseen Gunawardhana
 
-> I study interactive computer graphics and AI-assisted animation at Texas A&M University. I explore human intent and motion in virtual and physical agents, multimodal XR interaction, and collaboration in virtual production.
+> VCIM PhD student at Texas A&M studying interactive computer graphics, AI, human intent, virtual and physical agents, XR interaction and virtual production.
 
 ## Research
 

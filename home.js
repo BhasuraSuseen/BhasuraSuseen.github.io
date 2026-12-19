@@ -100,6 +100,11 @@ for (const button of $('.filters').children) {
   };
 }
 
+for(const toggle of document.querySelectorAll('.paper-toggle')){
+  toggle.hidden=false;
+  toggle.onclick=()=>toggle.setAttribute('aria-expanded',String(toggle.getAttribute('aria-expanded')!=='true'));
+}
+
 for(const copy of document.querySelectorAll('.copy')){
 copy.hidden=false;
 copy.onclick=async()=>{
