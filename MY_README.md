@@ -16,7 +16,7 @@ Run `npm ci`, `npm run build`, then `npm test`. Serve the resulting directory wi
 - Edit styles in `site/style.css` and scroll behavior in `site/home.js`. The build creates WebP thumbnails and gallery images from the original media. Organization marks and the Astronomical Society photo are in `site/marks/`, with official source URLs in `sources.json`.
 - The [Sixth Side](https://sixthside.github.io/) production photo is used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and appears below the teaser.
 
-The All view mixes projects with `site/mix.js` and keeps research first. The opening three projects prioritize work from 2025 onward and SAF-TAC. Every automatic turn of the header die changes the mix, including when Projects is visible or hovered. Visitors can also select All to shuffle. Category filters preserve the order from `site/content.mjs`.
+The All view mixes projects with `site/mix.js` and keeps research first. The opening three projects prioritize work from 2024 onward and SAF-TAC. SIMS and Hospital Office stay at the end of All and Engineering. Every automatic turn of the header die changes the mix, including when Projects is visible or hovered. Visitors can also select All to shuffle. Category filters preserve the order from `site/content.mjs`.
 
 For course work, set `term` in the project front matter. Use `passes` to compare images from the same viewpoint (Look Dev Final), or `demos` for a YouTube ID or externally hosted MP4. The SIC films use the original hosts and link to the teams’ credits. Use `contributor: true` when the work represents a supporting role.
 

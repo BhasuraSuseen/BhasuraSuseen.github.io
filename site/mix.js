@@ -1,5 +1,8 @@
 export const groups=['Research','Film & 3D','Engineering','Games','Art & design'];
-export const isPriority=(id,year)=>year>2024||id==='t1'; // SAF-TAC
+export function galleryRank(id,year){
+  if(id==='t5'||id==='t6')return -1; // SIMS and Hospital Office stay last.
+  return year>=2024||id==='t1'?1:0; // Recent projects and SAF-TAC.
+}
 
 function rotate(cards,turn){
   if(cards.length)cards.push(...cards.splice(0,turn%cards.length));
@@ -8,18 +11,19 @@ function rotate(cards,turn){
 
 // Rotate recent work separately so an older project never displaces a
 // priority project from its category's lead slot.
-export function mix(items,groupOf,priority,turn=0){
+export function mix(items,groupOf,rank,turn=0){
   const [research,film,engineering,games,art]=groups;
   const order=turn%2?[research,engineering,film,art,games]:groups;
+  const tail=items.filter(item=>rank(item)<0);
   const queues=order.map(group=>{
     const members=items.filter(item=>groupOf(item)===group);
-    const lead=rotate(members.filter(priority),turn);
-    const rest=rotate(members.filter(item=>!priority(item)),turn);
+    const lead=rotate(members.filter(item=>rank(item)>0),turn);
+    const rest=rotate(members.filter(item=>rank(item)===0),turn);
     return {cards:lead.concat(rest),lead:lead.length,used:0};
   });
   const result=[];
   let last;
-  while(result.length<items.length){
+  while(result.length+tail.length<items.length){
     const available=queues.filter(q=>q.used<q.cards.length);
     // Show every discipline once. Then lead with the remaining priority
     // work and interleave the rest without repeating adjacent categories.
@@ -31,5 +35,5 @@ export function mix(items,groupOf,priority,turn=0){
     result.push(next.cards[next.used++]);
     last=next;
   }
-  return result;
+  return result.concat(tail);
 }

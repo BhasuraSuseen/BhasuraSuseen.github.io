@@ -1,4 +1,4 @@
-import {mix} from './mix.js?v=2';
+import {mix} from './mix.js?v=3';
 
 const $ = selector => document.querySelector(selector);
 const nav = [...document.querySelectorAll('nav a')];
@@ -101,7 +101,7 @@ const cards=[...gallery.children];
 let turn=0;
 let selected='All';
 function deal(){
-  const next=mix(cards,card=>card.dataset.group,card=>card.hasAttribute('data-priority'),++turn);
+  const next=mix(cards,card=>card.dataset.group,card=>Number(card.dataset.priority),++turn);
   // Preserve keyboard focus on the same project as the order changes.
   if(gallery.moveBefore){
     next.forEach((card,i)=>{

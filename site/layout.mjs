@@ -56,7 +56,7 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <link rel="stylesheet" href="/style.css?v=16">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script type="module" src="/home.js?v=14"></script>':''}
+${home?'<script type="module" src="/home.js?v=15"></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

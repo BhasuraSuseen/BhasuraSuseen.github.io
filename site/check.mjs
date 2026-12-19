@@ -1,5 +1,5 @@
 import { readFile, stat } from 'node:fs/promises';
-import {groups,mix,isPriority} from './mix.js';
+import {groups,mix,galleryRank} from './mix.js';
 import {pose} from './die.mjs';
 import assert from 'node:assert/strict';
 import { origin, projects, recognition } from './content.mjs';
@@ -21,17 +21,21 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 assert.equal(pages.size,projects.length+2);
 const home=pages.get('/');
 const category=p=>p[4];
-const priority=p=>isPriority(p[0],p[1]);
+const rank=p=>galleryRank(p[0],p[1]);
+const priority=p=>rank(p)>0;
+assert.ok(priority(projects.find(p=>p[0]==='m20')));
 for(let i=0;i<projects.length;i++){
-  const selection=mix(projects,category,priority,i);
+  const selection=mix(projects,category,rank,i);
   assert.equal(new Set(selection).size,projects.length);
+  assert.deepEqual(selection.slice(-2).map(p=>p[0]),['t5','t6']);
+  assert.deepEqual(selection.filter(p=>category(p)==='Engineering').slice(-2).map(p=>p[0]),['t5','t6']);
   assert.equal(category(selection[0]),'Research');
   assert.ok(selection.slice(0,3).every(priority));
   assert.ok(selection.slice(0,3).some(p=>p[0]==='t1'));
-  assert.ok(selection[0][1]>2024);
-  assert.ok(selection.slice(0,12).filter(priority).length===projects.filter(priority).length);
+  assert.ok(selection[0][1]>=2024);
+  assert.ok(selection.slice(0,14).filter(priority).length===projects.filter(priority).length);
   assert.deepEqual(new Set(selection.slice(0,5).map(category)),new Set(groups));
-  assert.notEqual(selection[0],mix(projects,category,priority,i+1)[0]);
+  assert.notEqual(selection[0],mix(projects,category,rank,i+1)[0]);
 }
 const profileLinks=home.split('<div class="socials">')[1].split('</div>')[0];
 assert.equal(profileLinks.match(/<a href=/g)?.length,5);
