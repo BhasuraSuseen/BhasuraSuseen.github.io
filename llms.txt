@@ -1,6 +1,6 @@
 # Bhasura Suseen Gunawardhana
 
-> VCIM PhD student at Texas A&M studying interactive computer graphics, AI, human intent, virtual and physical agents, XR interaction and virtual production.
+> VCIM PhD student at Texas A&M researching interactive computer graphics, AI and multimodal XR interaction for virtual production, and collaboration in XR (CSCW).
 
 ## Research
 

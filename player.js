@@ -1,16 +1,25 @@
-// Leave the normal video link usable when JavaScript is disabled.
+// The poster remains a regular video link without JavaScript.
 const watch=document.querySelector('.watch');
 watch?.addEventListener('click',event=>{
   if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
-  const embed=new URL(watch.dataset.player);
-  embed.searchParams.set('autoplay','1');
-  embed.searchParams.set('playsinline','1');
-  const frame=document.createElement('iframe');
-  frame.title=watch.getAttribute('aria-label');
-  frame.allow='autoplay; fullscreen; picture-in-picture';
-  frame.allowFullscreen=true;
-  frame.src=embed.href;
-  watch.replaceWith(frame);
-  frame.focus({preventScroll:true});
+  const src=new URL(watch.dataset.player);
+  const native=src.pathname.endsWith('.mp4');
+  const player=document.createElement(native?'video':'iframe');
+  player.title=watch.getAttribute('aria-label');
+  if(native){
+    player.controls=true;
+    player.playsInline=true;
+    player.poster=watch.querySelector('img').currentSrc;
+    player.addEventListener('error',()=>{player.replaceWith(watch);},{once:true});
+  }else{
+    src.searchParams.set('autoplay','1');
+    src.searchParams.set('playsinline','1');
+    player.allow='autoplay; fullscreen; picture-in-picture';
+    player.allowFullscreen=true;
+  }
+  player.src=src.href;
+  watch.replaceWith(player);
+  player.focus({preventScroll:true});
+  if(native)player.play().catch(()=>{}); // Browser playback policies can require the native controls.
 });

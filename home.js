@@ -135,3 +135,35 @@ window.addEventListener('scroll',currentSection,{passive:true});
 new ResizeObserver(()=>{limits();currentSection();}).observe(document.body);
 currentSection();
 limits();
+
+// Keep pointer updates inside a small patch aligned to the static dot grid.
+const portfolio=$('#portfolio');
+const hoverGrid=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+let cursor,paint;
+function highlightDots(){
+  paint=0;
+  if(!cursor||!hoverGrid.matches)return;
+  const rect=portfolio.getBoundingClientRect();
+  for(const [axis,value,extent] of [['x',cursor.x-rect.left,rect.width],['y',cursor.y-rect.top,rect.height]]){
+    const start=Math.max(0,Math.min(Math.round(value)-150,extent-300));
+    portfolio.style.setProperty('--patch-'+axis,start+'px');
+    portfolio.style.setProperty('--focus-'+axis,(value-start)+'px');
+  }
+  portfolio.classList.add('tracking');
+}
+function scheduleHighlight(){
+  if(cursor&&!paint)paint=requestAnimationFrame(highlightDots);
+}
+function clearHighlight(){
+  cursor=null;
+  portfolio.classList.remove('tracking');
+}
+portfolio.addEventListener('pointermove',event=>{
+  if(!hoverGrid.matches||event.pointerType==='touch')return;
+  cursor={x:event.clientX,y:event.clientY};
+  scheduleHighlight();
+},{passive:true});
+portfolio.addEventListener('pointerleave',clearHighlight);
+hoverGrid.addEventListener('change',clearHighlight);
+window.addEventListener('scroll',scheduleHighlight,{passive:true});
+window.addEventListener('resize',clearHighlight);
