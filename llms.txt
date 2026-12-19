@@ -12,6 +12,8 @@
 
 ## Projects
 
+- [Editable 3D Curves from 3D Gaussian Splatting](https://bhasurasuseen.github.io/technical/7_technical/) — Class project, Fall 2025
+- [Collaborative Cinematography: Exploring Desk-Based Mixed Reality Miniatures for Early-Stage Planning in Virtual Production](https://bhasurasuseen.github.io/technical/8_technical/) — Class project, Fall 2025
 - [Sixth Side](https://bhasurasuseen.github.io/myprojects/22_myproject/) — Virtual production, 2025
 - [Canvas Backpack](https://bhasurasuseen.github.io/myprojects/21_myproject/) — Look development, 2025
 - [FrogSized](https://bhasurasuseen.github.io/myprojects/20_myproject/) — 3D animation, 2024
