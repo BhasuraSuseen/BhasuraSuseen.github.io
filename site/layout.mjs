@@ -25,7 +25,7 @@ export const socials = [
 ];
 const nav = [['about','About'],['timeline','Connecting Dots'],['news','News'],['publications','Publications'],['portfolio','Projects']];
 
-export function layout({title,description,url,body,photo='/media/portrait.webp',schema,extra=''}) {
+export function layout({title,description,url,body,photo='/media/portrait-15.webp',schema,extra=''}) {
   const home = url==='/';
   return `<!doctype html>
 <html lang="en">
@@ -42,18 +42,18 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <meta property="og:url" content="${origin}${url}">
 <meta property="og:image" content="${origin}${photo}">
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
-<link rel="icon" href="/mark.svg">
+<link rel="icon" href="/round-15.svg">
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script src="/home.js?v=4" defer></script>':''}
+${home?'<script src="/home.js?v=5" defer></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/#about" aria-label="${name} home">BG<span>.</span></a>
+    <a class="brand" href="/#about" aria-label="${name} home"><img src="/mark.svg?v=5" width="42" height="46" alt=""></a>
     <nav aria-label="Sections">${nav.map(([id,label])=>`<a href="${home?'':'/'}#${id}"${!home&&url!='/cv/'&&id==='portfolio'?' aria-current="location"':''}>${label}</a>`).join('')}</nav>
     <a class="cv" href="${url==='/cv/'?pdf:'/cv/'}">${icon('file')} ${url==='/cv/'?'PDF':'CV'} ${icon('external')}</a>
   </div>

@@ -81,6 +81,12 @@ function bamboo(x,y,z,target){
   flush();
   poly(hoop(0,.56),target?tint:'#f5f5f6',line);
   flush();
+  if(target){
+    for(const [px,py,pz] of [...ring(x,y,z,.415,.415),[x,y,z]]){
+      poly(ring(px,py,pz,.06,.06,10),white,purple,1.6);
+    }
+    flush();
+  }
 }
 function render(t=0){
   const [gap,h,z]=levels[Math.min(score,4)];

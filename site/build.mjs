@@ -5,6 +5,7 @@ import {layout,escape,icon,distinction} from './layout.mjs';
 import {name,origin,projects,pdf,description,scholar,thesis,recognition} from './content.mjs';
 import {images} from './images.mjs';
 import {homepage} from './home.mjs';
+import {die,round15} from './brand.mjs';
 
 const read = file=>readFile(file,'utf8');
 async function save(path,body) {
@@ -85,7 +86,9 @@ async function cv(){
 }
 
 await mkdir('_site/assets',{recursive:true});
-for (const file of ['style.css','home.js','bamboo.js','mark.svg']) await copyFile('site/'+file,'_site/'+file);
+await save('/mark.svg',die);
+await save('/round-15.svg',round15);
+for (const file of ['style.css','home.js','bamboo.js']) await copyFile('site/'+file,'_site/'+file);
 await cp('site/marks','_site/marks',{recursive:true});
 const font='node_modules/@fontsource-variable/open-sans/';
 await copyFile(font+'files/open-sans-latin-wght-normal.woff2','_site/open-sans.woff2');

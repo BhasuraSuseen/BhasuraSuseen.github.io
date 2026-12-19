@@ -14,3 +14,7 @@ Run `npm ci`, `npm run build`, then `npm test`. Serve the resulting directory wi
 - Publications uses the conference paper in _bibliography/papers.bib and the thesis in site/content.mjs. Update the publications template and structured data in site/home.mjs when adding work. Bamboo Hop loads site/bamboo.js only on request.
 - Edit styles in `site/style.css` and scroll behavior in `site/home.js`. The build creates WebP thumbnails and gallery images from the original media. Organization marks and the Astronomical Society photo are in `site/marks/`, with official source URLs in `sources.json`.
 - The [Sixth Side](https://sixthside.github.io/) production photo is used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and cropped for the timeline.
+
+## Visual identity
+
+The die and its circular face come from `site/brand.mjs`. The build emits `/mark.svg` and `/round-15.svg`. The portrait uses the original photograph, a small generated blue fabric patch (`site/fabric.webp`) to cover the lettering, and a vector print centered on the shirt. If you replace the photograph, adjust the print and patch coordinates in `site/brand.mjs` and `site/images.mjs`.

@@ -2,7 +2,7 @@ import {name, origin, email, scholar, lab, news, timelineEvents, thesis, contrib
 import {layout, escape, icon, socials, distinction} from './layout.mjs';
 
 const bio = `<section id="about" aria-labelledby="name">
-  <img class="portrait" width="560" height="604" fetchpriority="high" src="/media/portrait.webp" alt="${name}">
+  <img class="portrait" width="560" height="604" fetchpriority="high" src="/media/portrait-15.webp" alt="${name}">
   <div class="intro">
     <h1 id="name">${name}</h1>
     <p class="role">Second-year PhD student <span>at</span> <a href="${lab}">Texas A&amp;M University</a></p>
@@ -114,7 +114,7 @@ function gallery(items) {
 
 export function homepage(items,p) {
   const person = {'@type':'Person','@id':origin+'/#person',name,alternateName:'Bhasura S. Gunawardhana',
-    url:origin+'/',image:origin+'/media/portrait.webp',email,jobTitle:'PhD Researcher',
+    url:origin+'/',image:origin+'/media/portrait-15.webp',email,jobTitle:'PhD Researcher',
     affiliation:{'@type':'CollegeOrUniversity',name:'Texas A&M University'},
     alumniOf:['University of Houston','University of Colombo'].map(name=>({'@type':'CollegeOrUniversity',name})),
     knowsAbout:['Interactive computer graphics','Motion synthesis','AI-assisted animation','Multimodal XR interaction','Collaboration','Embodied agents','Extended reality','Human-computer interaction','Human-robot interaction','Simulation','Virtual production'],

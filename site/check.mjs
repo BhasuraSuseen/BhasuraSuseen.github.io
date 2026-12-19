@@ -18,6 +18,8 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 }
 assert.equal(pages.size,projects.length+2);
 const home=pages.get('/');
+assert.equal((await read('/round-15.svg')).match(/<circle /g)?.length,15);
+assert.equal((await read('/mark.svg')).match(/<circle /g)?.length,3+6+15);
 const dots=[...home.matchAll(/data-id="([^"]+)" data-kind="([^"]+)"/g)];
 assert.equal(new Set(dots.map(m=>m[1])).size,dots.length);
 const awardIds=dots.filter(m=>m[2].includes('Awards')).map(m=>m[1]);
