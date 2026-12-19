@@ -10,6 +10,7 @@ const bio = `<section id="about" aria-labelledby="name">
   <div class="bio">
     <p>I research <strong>interactive computer graphics and AI-assisted animation</strong> with Dr. Wai Tong in the <a href="${lab}">VVAI Lab</a>.</p>
     <p>How can AI translate <strong>human intent into motion</strong> while keeping creators in control? I study motion synthesis for virtual and physical embodied agents, focusing on how creators direct their actions and responses.</p>
+    <p>At the <a href="/cv/#virtual-production-experience">Virtual Production Institute</a>, I build shared mixed reality workspaces for film crews.</p>
     <details>
       <summary>More about me ${icon('down')}</summary>
       <p>I’m pursuing a PhD in Visual Computing &amp; Interactive Media. My work draws on human–computer interaction (HCI), human–robot interaction (HRI), simulation, and XR (AR, VR, and MR). I’m exploring how creators can express their intentions through speech, gesture, and movement as they direct an agent.</p>

@@ -7,7 +7,7 @@ export const github = 'https://github.com/BhasuraSuseen';
 export const poster = 'https://pvfa.tamu.edu/faculty-research-and-creative-works/research-and-creative-works-day/';
 export const lab = 'https://vvai-lab.github.io/people/';
 export const pdf = '/assets/pdf/Bhasura_Gunawardhana_CV.pdf';
-export const description = 'I study interactive computer graphics and AI-assisted animation at Texas A&M University. My research explores how AI can translate human intent into motion while keeping creators in control of embodied agents.';
+export const description = 'I study interactive computer graphics and AI-assisted animation at Texas A&M University. My work explores how AI can translate human intent into motion and how film crews can collaborate in mixed reality for virtual production.';
 
 // ID matches the original collection and filename (m = myprojects, t = technical).
 // Short labels keep the timeline readable on small screens.
