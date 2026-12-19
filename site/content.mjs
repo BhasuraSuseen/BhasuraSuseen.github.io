@@ -74,6 +74,7 @@ export const recognition = {
 // Curated reading order. A project ID reuses its gallery image and URL.
 // The optional final values override the destination, or add a logo.
 export const timelineEvents = [
+  ['vgsa','VGSA PhD representative','Fall 2026','bottom','Leadership','PhD representative · Visualization Graduate Student Association, Texas A&M University','/cv/#leadership','tamu'],
   ['shared','Shared VP poster','Feb 2026','top','Research','Shared mixed reality workspaces for collaboration in virtual film production',poster],
   ['vcim','Joined VCIM PhD','Aug 2025','bottom','Education','Joined the Visual Computing & Interactive Media PhD program','/cv/#education','tamu'],
   ['sic','SIC','Summer 2025','top','Work','Summer Industry Course · Unreal Engine technician and TA','/cv/#teaching-experience'],

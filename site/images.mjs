@@ -1,5 +1,4 @@
 import sharp from 'sharp';
-import {print} from './brand.mjs';
 import { mkdir } from 'node:fs/promises';
 
 const output = '_site/media';
@@ -11,8 +10,8 @@ export async function images(projects, gallery) {
     .resize(width,height,opts).webp({quality:84}).toFile(`${output}/${id}.webp`);
 
   await sharp('assets/img/prof_pic.jpg').rotate().resize(560,604,{position:'bottom'})
-    .composite([{input:'site/fabric.webp',left:308,top:486},{input:Buffer.from(print),blend:'multiply'}])
-    .webp({quality:90}).toFile(output+'/portrait-15.webp');
+    .extract({left:87,top:112,width:386,height:386})
+    .webp({quality:90}).toFile(output+'/portrait.webp');
   await thumb(paper,'agents',500);
   const dots = {paper};
   for (const p of projects) {

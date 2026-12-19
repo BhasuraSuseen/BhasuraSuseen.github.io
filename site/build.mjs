@@ -1,7 +1,8 @@
 import {readFile,writeFile,copyFile,mkdir,cp} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {parse} from 'yaml';
-import {layout,escape,icon,distinction} from './layout.mjs';
+import {opening,address} from './project.mjs';
+import {layout,escape,icon} from './layout.mjs';
 import {name,origin,projects,pdf,description,scholar,thesis,recognition} from './content.mjs';
 import {images} from './images.mjs';
 import {homepage} from './home.mjs';
@@ -34,7 +35,7 @@ const gallery = new Map();
 async function project([id,year,title,type,group,summary,short]) {
   const collection=id.startsWith('m')?'myprojects':'technical';
   const slug=id.slice(1)+'_'+(collection==='myprojects'?'myproject':'technical');
-  const url=`/${collection}/${slug}/`;
+  const url=address(id);
   const source=await read(`_${collection}/${slug}.md`);
   const [,front,content]=source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
   const {img,redirect}=parse(front);
@@ -48,9 +49,17 @@ async function project([id,year,title,type,group,summary,short]) {
     abstract=match[1].trim().split(/\r?\n\s*\r?\n/).map(p=>p.replace(/\s+/g,' ').trim());
     bodySource=content.replace(match[0],`<h2>Thesis abstract</h2>${abstract.map(p=>`<p>${escape(p)}</p>`).join('')}</div>`);
   }
-  const text=bodySource.replace(/<div class="col-sm[^"]*">\s*<\/div>/g,'').replace(/<!--[\s\S]*?-->/g,'')
+  // Promote the primary demo to the opening and keep the remaining media in sequence.
+  let demo;
+  bodySource=bodySource.replace(/<!--[\s\S]*?-->/g,'')
+    .replace(/<iframe[^>]*src="(https:\/\/www\.youtube\.com\/embed\/[^"]+)"[^>]*>\s*<\/iframe>/,(_,src)=>{
+      demo=src.replace('www.youtube.com','www.youtube-nocookie.com');
+      return '';
+    });
+  const text=bodySource.replace(/<div class="col-sm[^"]*">\s*<\/div>/g,'')
     .replace(/{% include figure\.html path="([^"]+)"[^%]*%}/g,(_,path)=>{
       path=path.replace('kapai.jpg','kapai.png');
+      if(path===img&&!demo)return '';
       const file=path.split('/').pop().split('.')[0];
       gallery.set(path,file);
       return `<a class="figure" href="/${path}"><img loading="lazy" src="/media/${file}.webp" alt="${escape(title)}, figure ${++figure}"></a>`;
@@ -59,19 +68,19 @@ async function project([id,year,title,type,group,summary,short]) {
     .replace(/Engnine/g,'Engine').replace(/Desing/g,'Design').replace(/Premire/g,'Premiere').replace(/integraion/g,'integration');
   if (text.includes('{%')) throw Error('Unsupported include in '+slug);
   const body=`<article class="detail">
-    <a class="return" href="/#portfolio">${icon('arrow')} Projects</a>
-    <p class="eyebrow">${escape(type)} · ${year}</p><div class="title-line"><h1>${escape(title)}</h1>${distinction(id)}</div>
+    ${await opening({id,title,type,year,img,video:demo})}
+    <div class="overview"><h2>Overview</h2>
     ${id==='t2'?`<p class="byline">${thesis.author}</p>`:''}
     <p class="summary">${escape(summary)}</p>
     ${id==='t2'?`<a class="out" href="${thesis.url}">Read the thesis at UCSC ${icon('external')}</a>`:''}
     ${redirect?`<a class="out" href="${redirect}">View ${id==='m22'?'film and credits':'on Behance'} ${icon('external')}</a>`:''}
-    ${!figure?`<img class="cover" src="/media/${id}.webp" width="780" height="480" alt="${escape(title)}">`:''}
-    <div class="story">${text}</div>
-    ${id==='m22'?`<figure><img src="/media/crew.webp" alt="The Sixth Side crew on the virtual production stage">
-      <figcaption>Production photo from <a href="${redirect}">Sixth Side</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Cropped for the timeline.</figcaption></figure>`:''}
+    </div>
+    <div class="story">${id==='m22'?'':text}</div>
+    ${id==='m22'?`<figure><img loading="lazy" src="/media/crew.webp" alt="The Sixth Side crew on the virtual production stage">
+      <figcaption>Production photo from <a href="${redirect}">Sixth Side</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>`:''}
   </article>`;
-  const photo='/media/'+id+'.webp';
-  await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,
+  const photo='/media/feature-'+id+'.webp';
+  await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,extra:demo?'<script src="/player.js" defer></script>':'',
     schema:{'@type':'CreativeWork',name:title,award:recognition[id],description:summary,creator:{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
   return {id,year,title,type,group,short,img,url,abstract};
 }
@@ -98,7 +107,7 @@ async function cv(){
 await mkdir('_site/assets',{recursive:true});
 await save('/mark.svg',die);
 await save('/round-15.svg',round15);
-for (const file of ['style.css','home.js']) await copyFile('site/'+file,'_site/'+file);
+for (const file of ['style.css','home.js','player.js']) await copyFile('site/'+file,'_site/'+file);
 await cp('site/marks','_site/marks',{recursive:true});
 const font='node_modules/@fontsource-variable/open-sans/';
 await copyFile(font+'files/open-sans-latin-wght-normal.woff2','_site/open-sans.woff2');

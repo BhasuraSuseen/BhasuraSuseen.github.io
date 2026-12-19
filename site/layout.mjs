@@ -37,7 +37,7 @@ export const socials = [
 ];
 const nav = [['about','About'],['timeline','Connecting Dots'],['news','News'],['publications','Publications'],['portfolio','Projects']];
 
-export function layout({title,description,url,body,photo='/media/portrait-15.webp',schema,extra=''}) {
+export function layout({title,description,url,body,photo='/media/portrait.webp',schema,extra=''}) {
   const home = url==='/';
   return `<!doctype html>
 <html lang="en">
@@ -56,10 +56,10 @@ export function layout({title,description,url,body,photo='/media/portrait-15.web
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
 <link rel="icon" href="/round-15.svg">
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=7">
+<link rel="stylesheet" href="/style.css?v=8">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script src="/home.js?v=7" defer></script>':''}
+${home?'<script src="/home.js?v=8" defer></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

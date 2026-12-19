@@ -12,9 +12,10 @@ Run `npm ci`, `npm run build`, then `npm test`. Serve the resulting directory wi
 - Add projects to the projects array in newest-first order. Each ID maps to the corresponding numbered file in `_myprojects` or `_technical`. The builder reads YAML front matter, HTML, figure includes, and YouTube embeds from those files. Add entries to timelineEvents in reading order. Each has an ID, name, date, branch, filters, detail and optional link and badge. Keep the recognition map in sync with the Awards filter so the gallery and individual project pages show matching distinctions. The timeline check excludes the three gallery-only drawings and paintings.
 - Edit the web CV in `_data/cv.yml`. Replace the PDF separately in `assets/pdf`.
 - Publications uses the conference paper in _bibliography/papers.bib and the thesis in site/content.mjs. Update the publications template and structured data in site/home.mjs when adding work. The abstract comes from the Thesis Abstract section of _technical/2_technical.md.
+- The project opening and previous/next links are generated in `site/project.mjs`. The first YouTube embed is promoted to the opening, or a full-size image is used. Sixth Side uses its original hosted teaser.
 - Edit styles in `site/style.css` and scroll behavior in `site/home.js`. The build creates WebP thumbnails and gallery images from the original media. Organization marks and the Astronomical Society photo are in `site/marks/`, with official source URLs in `sources.json`.
-- The [Sixth Side](https://sixthside.github.io/) production photo is used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and cropped for the timeline.
+- The [Sixth Side](https://sixthside.github.io/) production photo is used under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) and appears below the teaser.
 
 ## Visual identity
 
-The die and its circular face come from `site/brand.mjs`. The build emits `/mark.svg` and `/round-15.svg`. The portrait uses the original photograph, a small generated blue fabric patch (`site/fabric.webp`) to cover the lettering, and a vector print centered on the shirt. If you replace the photograph, adjust the print and patch coordinates in `site/brand.mjs` and `site/images.mjs`.
+The die and its circular face come from `site/brand.mjs`. The build emits `/mark.svg` and `/round-15.svg`. The headshot is a square crop of assets/img/prof_pic.jpg. Adjust the crop in site/images.mjs.

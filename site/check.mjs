@@ -23,6 +23,8 @@ const logo=await read('/mark.svg');
 const radii=[...logo.matchAll(/<circle [^>]*r="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(radii.length,3+6+15);
 assert.equal(new Set(radii).size,1);
+assert.equal(logo.match(/stroke-width=/g)?.length,1);
+assert.equal(logo.match(/<path /g)?.length,1);
 assert.doesNotMatch(logo,/fill="(?!none)/);
 assert.ok(home.includes(logo));
 assert.doesNotMatch(home,/Bamboo Hop|id="play"/);
@@ -50,8 +52,17 @@ assert.deepEqual(dots.filter(m=>m[2].includes('Projects')).map(m=>m[1]).sort(),i
 assert.equal([...home.matchAll(/<a href="([^"]+)" data-group=/g)].length,projects.length);
 for(const tag of ['Conference','Thesis']) assert.ok(home.includes(`<span>${tag}</span>`));
 assert.ok((await stat('_site/open-sans.woff2')).size);
+assert.ok(home.includes('VGSA PhD representative'));
+assert.ok(pages.get('/cv/').includes('Visualization Graduate Student Association'));
 for (const [path,html] of pages) {
-  for (const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+  if(path!=='/'&&path!=='/cv/'){
+    assert.match(html,/<div class="feature( film)?">/,path);
+    assert.ok(html.indexOf('class="feature')<html.indexOf('class="overview"'),path);
+    assert.match(html,/rel="prev"/,path);
+    assert.match(html,/rel="next"/,path);
+    if(html.includes('data-player='))assert.ok(html.includes('src="/player.js"'),path);
+  }
+  for (const [,ref] of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
     const url=new URL(ref,origin+path);
     if (url.origin!==origin) continue;
     if(url.pathname.endsWith('/')){
