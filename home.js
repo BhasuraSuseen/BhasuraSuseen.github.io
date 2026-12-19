@@ -1,4 +1,4 @@
-import {mix} from './mix.js';
+import {mix} from './mix.js?v=2';
 
 const $ = selector => document.querySelector(selector);
 const nav = [...document.querySelectorAll('nav a')];
@@ -101,7 +101,17 @@ const cards=[...gallery.children];
 let turn=0;
 let selected='All';
 function deal(){
-  gallery.replaceChildren(...mix(cards,card=>card.dataset.group,++turn));
+  const next=mix(cards,card=>card.dataset.group,card=>card.hasAttribute('data-priority'),++turn);
+  // Preserve keyboard focus on the same project as the order changes.
+  if(gallery.moveBefore){
+    next.forEach((card,i)=>{
+      if(card!==gallery.children[i])gallery.moveBefore(card,gallery.children[i]);
+    });
+  }else{
+    const focused=gallery.querySelector(':focus');
+    gallery.replaceChildren(...next);
+    focused?.focus({preventScroll:true});
+  }
 }
 filters.hidden=false;
 for(const button of filters.children){
@@ -119,10 +129,7 @@ for(const button of filters.children){
   };
 }
 document.addEventListener('die:turn',()=>{
-  // Never move items under a visitor who is browsing or using the keyboard.
-  if(selected!=='All'||motion.matches||portfolio.matches(':hover,:focus-within'))return;
-  if(portfolio.getBoundingClientRect().top<innerHeight*.6)return;
-  deal();
+  if(selected==='All')deal();
 });
 
 for(const toggle of document.querySelectorAll('.paper-toggle')){
