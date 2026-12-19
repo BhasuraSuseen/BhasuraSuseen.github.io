@@ -18,6 +18,9 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 }
 assert.equal(pages.size,projects.length+2);
 const home=pages.get('/');
+const profileLinks=home.split('<div class="socials">')[1].split('</div>')[0];
+assert.equal(profileLinks.match(/<a href=/g)?.length,5);
+assert.doesNotMatch(profileLinks,/<svg/);
 assert.ok(home.includes('Visual Computing &amp; Interactive Media (VCIM)'));
 assert.ok(home.includes('Department of Visualization (VizLab)'));
 assert.ok(home.includes('into the motion and behavior of virtual and physical agents'));

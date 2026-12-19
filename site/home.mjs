@@ -17,7 +17,7 @@ const bio = `<section id="about" aria-labelledby="name">
       <p>I spent six months as an R&amp;D intern at Synopsys and over three years as a software engineer at SimCentric Technologies. I helped build <a href="/technical/1_technical/">SAF-TAC</a>, a multiplayer VR and desktop training simulator built in Unreal Engine that received an Epic MegaGrant.</p>
     </details>
   </div>
-  <div class="socials">${socials.map(([key,title,url])=>`<a href="${url}">${icon(key)}${title}</a>`).join('')}</div>
+  <div class="socials">${socials.map(([title,url])=>`<a href="${url}">${title}</a>`).join('')}</div>
 </section>`;
 
 function timeline(items) {
@@ -108,7 +108,7 @@ export function homepage(items,p) {
     affiliation:{'@type':'CollegeOrUniversity',name:'Texas A&M University'},
     alumniOf:['University of Houston','University of Colombo'].map(name=>({'@type':'CollegeOrUniversity',name})),
     knowsAbout:['Interactive computer graphics','Motion synthesis','AI-assisted animation','Multimodal XR interaction','Collaboration','Embodied agents','Extended reality','Human-computer interaction','Human-robot interaction','Simulation','Virtual production'],
-    sameAs:socials.slice(1).map(s=>s[2])};
+    sameAs:socials.slice(1).map(([,url])=>url)};
   const article = {'@type':'ScholarlyArticle',headline:p.title,datePublished:p.year,
     url:p.url,identifier:p.doi,isPartOf:{'@type':'PublicationVolume',name:p.booktitle},
     author:[{'@id':person['@id']},...p.authors.slice(1).map(name=>({'@type':'Person',name}))],
