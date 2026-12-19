@@ -1,1 +1,42 @@
-# Bhasura Suseen Gunawardhana > Bhasura Suseen Gunawardhana — PhD student in Visual Computing & Interactive Media at Texas A&M University, working at the intersection of computer graphics, computer vision, HCI, and XR. MS in Computer Science (University of Houston), 3+ years in training & simulation engineering. Explore portfolio, publications, and CV. This file follows the [llms.txt](https://llmstxt.org/) convention: a concise, machine-readable summary of this site for AI assistants, search agents, and other LLM-based tools. The canonical, human-facing version of this content lives at https://bhasurasuseen.github.io/. ## About I am a Ph.D. student in Visual Computing &amp; Interactive Media at Texas A&amp;M University. My research interests lie at the intersection of computer graphics, computer vision, HCI, and XR, focusing on fundamental graphics, vision, and interaction problems that enable intuitive, immersive, and human-centered systems. As intelligent technologies advance, I believe asking the right questions is more important than ever.I earned my Master’s degree in Computer Science from the University of Houston and my Bachelor’s degree in Computer Science from the University of Colombo, Sri Lanka. I also have over three years of professional experience as a Software Engineer in the training and simulation industry. ## Pages - [Home / About](https://bhasurasuseen.github.io/): Bio and a one-page scrollable overview of everything below. - [Technical Projects](https://bhasurasuseen.github.io/technical/): Engineering and technical work across visual computing, web, IoT, and games. - [Portfolio](https://bhasurasuseen.github.io/portfolio/): Creative and design work. - [Publications](https://bhasurasuseen.github.io/publications/): Academic and research publications. - [CV](https://bhasurasuseen.github.io/cv/): Education, experience, and skills. - [Contact](https://bhasurasuseen.github.io/contact/): Email, LinkedIn, GitHub, and other ways to get in touch. ## Elsewhere - LinkedIn: https://www.linkedin.com/in/bhasura-gunawardhana - GitHub: https://github.com/BhasuraSuseen - GitLab: https://gitlab.com/BhasuraSuseen - Google Scholar: https://scholar.google.com/citations?user=5FgRyXcAAAAJ - YouTube: https://youtube.com/@azimotion2708 - Behance: https://www.behance.net/bhasurasd682
+# Bhasura Suseen Gunawardhana
+
+> PhD student in Visual Computing & Interactive Media at Texas A&M University. Research in computer graphics, generative AI, mixed reality and virtual production.
+
+## Research
+
+- [Profile and news](https://bhasurasuseen.github.io/)
+- [CV](https://bhasurasuseen.github.io/cv/)
+- [Google Scholar](https://scholar.google.com/citations?user=5FgRyXcAAAAJ)
+- [Toward User-Aware Interactive Virtual Agents: Generative Multi-Modal Agent Behaviors in VR](https://doi.org/10.1109/ISMAR62088.2024.00123) — Bhasura S. Gunawardhana, Yunxiang Zhang, Qi Sun, Zhigang Deng. IEEE ISMAR 2024. [PDF](https://graphics.cs.uh.edu/wp-content/papers/2024/2024-ISMAR-AgentBehaviorGeneration.pdf)
+
+## Projects
+
+- [Sixth Side](https://bhasurasuseen.github.io/myprojects/22_myproject/) — Virtual production, 2025
+- [Canvas Backpack](https://bhasurasuseen.github.io/myprojects/21_myproject/) — Look development, 2025
+- [FrogSized](https://bhasurasuseen.github.io/myprojects/20_myproject/) — 3D animation, 2024
+- [VR Volume Rendering](https://bhasurasuseen.github.io/technical/3_technical/) — Medical visualization, 2023
+- [Face Detection](https://bhasurasuseen.github.io/technical/4_technical/) — Computer vision, 2023
+- [Crystal Dreams](https://bhasurasuseen.github.io/myprojects/18_myproject/) — Watercolor, 2023
+- [Figure Study](https://bhasurasuseen.github.io/myprojects/11_myproject/) — Digital drawing, 2023
+- [SAF-TAC](https://bhasurasuseen.github.io/technical/1_technical/) — VR simulation · SimCentric, 2022
+- [Digital Banking](https://bhasurasuseen.github.io/myprojects/4_myproject/) — 3D advertising, 2022
+- [Speech Olympiad](https://bhasurasuseen.github.io/myprojects/17_myproject/) — Short film, 2022
+- [SIMUI](https://bhasurasuseen.github.io/myprojects/15_myproject/) — Interface design, 2021
+- [All Elephants Go to Heaven](https://bhasurasuseen.github.io/myprojects/1_myproject/) — VR game · Epic MegaJam, 2020
+- [Under the Ice](https://bhasurasuseen.github.io/myprojects/2_myproject/) — Multiplayer game, 2020
+- [Face Anatomy](https://bhasurasuseen.github.io/myprojects/6_myproject/) — Graphite, 2020
+- [Twining Plants](https://bhasurasuseen.github.io/technical/2_technical/) — Graphics simulation, 2019
+- [Bamboo Game](https://bhasurasuseen.github.io/myprojects/8_myproject/) — Multiplayer game, 2018
+- [SIMS](https://bhasurasuseen.github.io/technical/5_technical/) — Web application, 2018
+- [Creature Study](https://bhasurasuseen.github.io/myprojects/3_myproject/) — 3D character, 2017
+- [Ninnada](https://bhasurasuseen.github.io/myprojects/12_myproject/) — Concert graphics, 2017
+- [Measure Wire](https://bhasurasuseen.github.io/technical/12_technical/) — IoT prototype, 2016
+- [Game of Thoughts](https://bhasurasuseen.github.io/myprojects/9_myproject/) — Strategy game, 2016
+- [Hospital Office](https://bhasurasuseen.github.io/technical/6_technical/) — Web application, 2016
+- [A Journey of a Lifetime](https://bhasurasuseen.github.io/myprojects/16_myproject/) — Theatre, 2016
+- [LOL Game](https://bhasurasuseen.github.io/myprojects/7_myproject/) — Mobile game, 2015
+- [IEEE Graphics](https://bhasurasuseen.github.io/myprojects/13_myproject/) — Student branch design, 2015
+- [Movie Posters](https://bhasurasuseen.github.io/myprojects/14_myproject/) — Graphic design, 2014
+- [Live Set Design](https://bhasurasuseen.github.io/myprojects/19_myproject/) — Mime choreography, 2013
+- [Right Is Wrong](https://bhasurasuseen.github.io/myprojects/5_myproject/) — Theatre, 2011
+- [The Statue Thieves](https://bhasurasuseen.github.io/myprojects/10_myproject/) — Theatre, 2009

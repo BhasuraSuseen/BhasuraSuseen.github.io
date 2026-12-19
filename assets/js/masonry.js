@@ -1,1 +1,0 @@
-function initMasonryGrids(){var i=$(".grid").masonry({gutter:10,horizontalOrder:!0,itemSelector:".grid-item"});i.imagesLoaded().progress(function(){i.masonry("layout")})}$(document).ready(initMasonryGrids),window.addEventListener("pageshow",function(i){i.persisted&&initMasonryGrids()});
