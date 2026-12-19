@@ -17,6 +17,7 @@ export function distinction(id,compact=false) {
   return `<strong class="distinction" title="${escape(full)}" aria-label="${escape(full)}">${icon('medal')}${text}</strong>`;
 }
 const paths = {
+  shuffle:'<path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.6 0 3-1.7 4.3-3.5M14 9c1.4-1.9 2.6-3 4-3h3m-3-3 3 3-3 3"/>',
   medal:'<circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8"/>',
   arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
   up:'<path d="M12 21V3m-7 7 7-7 7 7"/>',
@@ -50,12 +51,12 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <meta property="og:image" content="${origin}${photo}">
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
-<script type="module" src="/die.js"></script>
+<script type="module" src="/die.js?v=2"></script>
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=13">
+<link rel="stylesheet" href="/style.css?v=14">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script src="/home.js?v=11" defer></script>':''}
+${home?'<script type="module" src="/home.js?v=12"></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

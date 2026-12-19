@@ -1,6 +1,7 @@
 ---
 layout: page
-title: Canvas Backpack LookDev, 2025
+title: Look Dev Backpack
+term: Spring
 description: Asset Surfacing and Look Development.
 img: assets/img/BKPK_Rendering1.jpg
 importance: 3
@@ -10,7 +11,6 @@ category: 3D modeling & Animation
 <b>Technologies -</b> Substance Painter / Maya / Renderman / Unreal Engine / Houdini <br>
 <br>
 <div class="row">
-        Canvas Backpack
         {% include figure.html path="assets/img/BKPK_Rendering1.jpg" title="example image" class="img-fluid rounded z-depth-1" %}
         {% include figure.html path="assets/img/BKPK_Rendering3.jpg" title="example image" class="img-fluid rounded z-depth-1" %}
    

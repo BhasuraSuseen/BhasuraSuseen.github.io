@@ -45,7 +45,7 @@ export async function opening({id,title,type,year,img,video,summary,studies,demo
   if(width>900) await image.resize(900).webp({quality:85}).toFile('_site'+base+'-small.webp');
   const responsive=width>900?`srcset="${base}-small.webp 900w, ${base}.webp ${width}w" sizes="100vw"`:'';
   const picture=`<img src="${base}.webp" ${responsive} width="${width}" height="${height}" fetchpriority="high" alt="${name}">`;
-  const movie=id==='m22'?'https://sixthside.github.io/static/videos/SixthSide.mp4':null;
+  const movie=id==='m22'?'https://sixthside.github.io/static/videos/SixthSide.mp4':demos[0]?.src;
   const url=movie || (video?'https://www.youtube.com/watch?v='+new URL(video).pathname.split('/').pop():'/'+img);
   const player=movie||video;
   // Pick a matching scrim from a small luminance sample of the original artwork.

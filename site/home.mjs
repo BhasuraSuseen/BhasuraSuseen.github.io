@@ -1,3 +1,4 @@
+import {groups,mix} from './mix.js';
 import {name, origin, email, scholar, lab, vcim, news, timelineEvents, thesis, contributions, description} from './content.mjs';
 import {layout, escape, icon, socials, distinction} from './layout.mjs';
 
@@ -91,10 +92,10 @@ function gallery(items) {
   return `<section id="portfolio" aria-labelledby="gallery-title">
     <div class="heading"><h2 id="gallery-title">Projects</h2>
       <div class="filters" role="group" aria-label="Filter projects" hidden>
-        ${['All','Research','Film & 3D','Engineering','Games','Art & design'].map(t=>`<button aria-pressed="${t==='All'}">${escape(t)}</button>`).join('')}
+        ${['All',...groups].map(t=>`<button aria-pressed="${t==='All'}"${t==='All'?' title="Shuffle all projects" aria-label="All projects, shuffle selection"':''}>${escape(t)}${t==='All'?icon('shuffle'):''}</button>`).join('')}
       </div>
     </div>
-    <div class="gallery">${items.map(p=>`<a href="${p.url}" data-group="${escape(p.group)}">
+    <div class="gallery">${mix(items,p=>p.group).map(p=>`<a href="${p.url}" data-group="${escape(p.group)}">
       <div class="credits${typeof p.year==='string'?' term':''}"><time>${p.year}</time><div><div class="title-line"><h3>${escape(p.cardTitle||p.title)}</h3>${distinction(p.id,true)}</div>
         <span>${escape(p.type)} <i>—</i> ${escape(contributions[p.id])}</span></div>
       </div>

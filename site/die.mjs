@@ -59,7 +59,7 @@ function animate(svg){
       if(transform)group.setAttribute('transform',transform);
     }
   }
-  function schedule(){
+  function schedule(manual=false){
     clearTimeout(timer);
     cancelAnimationFrame(frame);
     if(motion.matches)turn=0;
@@ -72,16 +72,18 @@ function animate(svg){
         if(t>=1){
           turn=(turn+1)%3;
           schedule();
+          if(!manual)document.dispatchEvent(new Event('die:turn'));
         }else{
           draw(t*t*(3-2*t));
           frame=requestAnimationFrame(tick);
         }
       }
       frame=requestAnimationFrame(tick);
-    },4600);
+    },manual?0:4600);
   }
-  motion.addEventListener('change',schedule);
-  document.addEventListener('visibilitychange',schedule);
+  document.addEventListener('die:roll',()=>schedule(true));
+  motion.addEventListener('change',()=>schedule());
+  document.addEventListener('visibilitychange',()=>schedule());
   schedule();
 }
 if(typeof document!=='undefined'){

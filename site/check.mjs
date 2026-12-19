@@ -1,4 +1,5 @@
 import { readFile, stat } from 'node:fs/promises';
+import {groups,mix} from './mix.js';
 import {pose} from './die.mjs';
 import assert from 'node:assert/strict';
 import { origin, projects, recognition } from './content.mjs';
@@ -19,6 +20,14 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 }
 assert.equal(pages.size,projects.length+2);
 const home=pages.get('/');
+const category=p=>p[4];
+for(let i=0;i<projects.length;i++){
+  const selection=mix(projects,category,i);
+  assert.equal(new Set(selection).size,projects.length);
+  assert.equal(category(selection[0]),'Research');
+  assert.deepEqual(new Set(selection.slice(0,5).map(category)),new Set(groups));
+  assert.notEqual(selection[0],mix(projects,category,i+1)[0]);
+}
 const profileLinks=home.split('<div class="socials">')[1].split('</div>')[0];
 assert.equal(profileLinks.match(/<a href=/g)?.length,5);
 assert.doesNotMatch(profileLinks,/<svg/);
@@ -79,7 +88,21 @@ for(const [id,clips,figure] of [[7,['dYvGURpVhzA','t7hARhrQ5zU','SZcnO2lwDek','f
   assert.ok(project.includes(`src="/assets/img/${figure}"`));
   assert.ok(project.includes('Fall 2025') && project.includes('Class project') && project.includes('class="team"'));
 }
-inOrder('m22','m21','lab','m20');
+inOrder('vcim','m24','m25','m22','m23','m21','lab','m20');
+for(const [id,host] of [[24,'www.youtube-nocookie.com'],[25,'video.wixstatic.com']]){
+  const html=pages.get(`/myprojects/${id}_myproject/`);
+  assert.ok(html.includes('"contributor":{"@type":"Person"'));
+  assert.ok(html.includes('Summer 2025') && html.includes(`data-player="https://${host}/`));
+}
+for(const [id,title] of [[23,'Look Dev Final'],[21,'Look Dev Backpack']]){
+  const html=pages.get(`/myprojects/${id}_myproject/`);
+  assert.ok(html.includes(`<h1>${title}</h1>`));
+  assert.ok(html.includes('Spring 2025') && html.includes('Class project'));
+  assert.ok(home.includes(`${title}<small>Spring 2025</small>`));
+}
+const stillLife=pages.get('/myprojects/23_myproject/');
+assert.equal(stillLife.split('class="passes"')[1].split('</div>')[0].match(/<a /g).length,5);
+assert.ok(stillLife.includes('src="/passes.js"'));
 inOrder('msc','ta','t3','t4','uh');
 const awardIds=dots.filter(m=>m[2].includes('Awards')).map(m=>m[1]);
 assert.deepEqual(awardIds.sort(),Object.keys(recognition).sort());
@@ -94,7 +117,7 @@ assert.ok(home.includes('VGSA PhD representative'));
 assert.ok(pages.get('/cv/').includes('Visualization Graduate Student Association'));
 for (const [path,html] of pages) {
   assert.ok(html.includes('href="/mark.svg"'),path);
-  assert.ok(html.includes('src="/die.js"'),path);
+  assert.ok(html.includes('src="/die.js?v=2"'),path);
   if(path!=='/'&&path!=='/cv/'){
     assert.match(html,/<div class="feature( film)?" data-shape=/,path);
     const caption=html.split('class="feature-caption"')[1].split('class="overview"')[0];

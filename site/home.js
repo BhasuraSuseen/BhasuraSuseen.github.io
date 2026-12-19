@@ -1,3 +1,5 @@
+import {mix} from './mix.js';
+
 const $ = selector => document.querySelector(selector);
 const nav = [...document.querySelectorAll('nav a')];
 const sections = nav.map(a => $(a.hash));
@@ -92,13 +94,36 @@ function showNews(open) {
 more.onclick=()=>showNews(more.getAttribute('aria-expanded')!=='true');
 showNews(false);
 
-$('.filters').hidden=false;
-for (const button of $('.filters').children) {
+const portfolio=$('#portfolio');
+const filters=$('.filters');
+const gallery=$('.gallery');
+const cards=[...gallery.children];
+let turn=0;
+let selected='All';
+function deal(){
+  gallery.replaceChildren(...mix(cards,card=>card.dataset.group,++turn));
+}
+filters.hidden=false;
+for(const button of filters.children){
   button.onclick=()=>{
-    for (const other of $('.filters').children) other.setAttribute('aria-pressed',String(other===button));
-    for (const card of $('.gallery').children) card.hidden=button.textContent!=='All' && button.textContent!==card.dataset.group;
+    selected=button.textContent;
+    for(const other of filters.children)other.setAttribute('aria-pressed',String(other===button));
+    for(const card of cards)card.hidden=selected!=='All' && selected!==card.dataset.group;
+    if(selected==='All'){
+      deal();
+      document.dispatchEvent(new Event('die:roll'));
+    }else{
+      // Preserve the original reading order within each individual discipline.
+      gallery.replaceChildren(...cards);
+    }
   };
 }
+document.addEventListener('die:turn',()=>{
+  // Never move items under a visitor who is browsing or using the keyboard.
+  if(selected!=='All'||motion.matches||portfolio.matches(':hover,:focus-within'))return;
+  if(portfolio.getBoundingClientRect().top<innerHeight*.6)return;
+  deal();
+});
 
 for(const toggle of document.querySelectorAll('.paper-toggle')){
   toggle.hidden=false;
@@ -137,7 +162,6 @@ currentSection();
 limits();
 
 // Keep pointer updates inside a small patch aligned to the static dot grid.
-const portfolio=$('#portfolio');
 const hoverGrid=matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
 let cursor,paint;
 function highlightDots(){

@@ -38,7 +38,7 @@ async function project([id,year,title,type,group,summary,short]) {
   const url=address(id);
   const source=await read(`_${collection}/${slug}.md`);
   const [,front,content]=source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-  const {img,redirect,term,team,cardTitle,demos=[]}=parse(front);
+  const {img,redirect,term,team,cardTitle,demos=[],passes,contributor}=parse(front);
   const date=term?term+' '+year:year;
   let figure=0, video=0;
   const studies=[];
@@ -59,7 +59,7 @@ async function project([id,year,title,type,group,summary,short]) {
       demo=src.replace('www.youtube.com','www.youtube-nocookie.com');
       return '';
     });
-  if(demos.length)demo='https://www.youtube-nocookie.com/embed/'+demos[0].id;
+  if(demos.length)demo=demos[0].src||'https://www.youtube-nocookie.com/embed/'+demos[0].id;
   const text=bodySource.replace(/<div class="col-sm[^"]*">\s*<\/div>/g,'')
     .replace(/{% include figure\.html path="([^"]+)"[^%]*%}/g,(_,path)=>{
       path=path.replace('kapai.jpg','kapai.png');
@@ -77,6 +77,9 @@ async function project([id,year,title,type,group,summary,short]) {
   if (text.includes('{%')) throw Error('Unsupported include in '+slug);
   const body=`<article class="detail">
     ${await opening({id,title,type,year:date,img,video:demo,summary,studies,demos})}
+    ${passes?`<div class="passes" role="group" aria-label="Compare render stages">
+      ${passes.map(({label,src,alt},i)=>`<a href="/${escape(src||img)}" title="${escape(alt)}"${i===0?' aria-current="true"':''}>${escape(label)}</a>`).join('')}
+    </div>`:''}
     <div class="overview">
     ${team?`<p class="team"><strong>Team</strong> ${team.map(escape).join(', ')}</p>`:''}
     ${id==='t2'?`<p class="byline">${thesis.author}</p>`:''}
@@ -88,8 +91,8 @@ async function project([id,year,title,type,group,summary,short]) {
       <figcaption>Production photo from <a href="${redirect}">Sixth Side</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>`:''}
   </article>`;
   const photo='/media/feature-'+id+'.webp';
-  await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,extra:demo||id==='m22'?'<script src="/player.js?v=3" defer></script>':'',
-    schema:{'@type':'CreativeWork',name:title,award:recognition[id],description:summary,creator:team?team.map(person=>({'@type':'Person',name:person})):{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
+  await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,extra:passes?'<script src="/passes.js" defer></script>':demo||id==='m22'?'<script src="/player.js?v=3" defer></script>':'',
+    schema:{'@type':'CreativeWork',name:title,award:recognition[id],description:summary,[contributor?'contributor':'creator']:team?team.map(person=>({'@type':'Person',name:person})):{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
   return {id,year:date,title,cardTitle,type,group,short,img,url,abstract,advisors};
 }
 
@@ -115,7 +118,7 @@ async function cv(){
 for(const dir of ['assets','media']) await mkdir('_site/'+dir,{recursive:true});
 await save('/mark.svg',favicon);
 await copyFile('site/die.mjs','_site/die.js');
-for (const file of ['style.css','home.js','player.js']) await copyFile('site/'+file,'_site/'+file);
+for (const file of ['style.css','home.js','player.js','passes.js','mix.js']) await copyFile('site/'+file,'_site/'+file);
 await cp('site/marks','_site/marks',{recursive:true});
 const font='node_modules/@fontsource-variable/open-sans/';
 await copyFile(font+'files/open-sans-latin-wght-normal.woff2','_site/open-sans.woff2');
