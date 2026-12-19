@@ -9,7 +9,7 @@ const bio = `<section id="about" aria-labelledby="name">
     <p class="department">Department of Visualization (VizLab) · Texas A&amp;M University</p>
   </div>
   <div class="bio">
-    <p>My research in <strong>interactive computer graphics</strong> explores how <strong>AI</strong> can translate <strong>human intent</strong> into the motion and behavior of virtual and physical agents. I work with Dr. Wai Tong in the <a href="${lab}">VVAI Lab</a>. I also study <strong>multimodal XR interaction</strong> and collaboration in <a href="/cv/#virtual-production-experience">virtual production</a>.</p>
+    <p>I study <strong>interactive computer graphics</strong> for <a href="/cv/#virtual-production-experience">virtual production</a>. My research explores how <strong>AI and multimodal XR interaction</strong> can translate <strong>human intent</strong> into the motion and behavior of virtual and physical agents. I work with Dr. Wai Tong in the <a href="${lab}">VVAI Lab</a>. I also study computer-supported cooperative work (CSCW) in XR.</p>
     <details>
       <summary>More about me ${icon('down')}</summary>
       <p>I joined the VCIM PhD program in August 2025. My research includes motion synthesis and AI-assisted animation for interactive characters. My work draws on human–computer interaction (HCI), human–robot interaction (HRI), simulation, and XR (AR, VR, and MR). I’m exploring how creators can express their intentions through speech, gesture, and movement as they direct an agent.</p>
@@ -107,7 +107,7 @@ export function homepage(items,p) {
     url:origin+'/',image:origin+'/media/portrait.webp',email,jobTitle:'PhD student in Visual Computing & Interactive Media (VCIM)',
     affiliation:{'@type':'CollegeOrUniversity',name:'Texas A&M University'},
     alumniOf:['University of Houston','University of Colombo'].map(name=>({'@type':'CollegeOrUniversity',name})),
-    knowsAbout:['Interactive computer graphics','Motion synthesis','AI-assisted animation','Multimodal XR interaction','Collaboration','Embodied agents','Extended reality','Human-computer interaction','Human-robot interaction','Simulation','Virtual production'],
+    knowsAbout:['Interactive computer graphics','Motion synthesis','AI-assisted animation','Multimodal XR interaction','Computer-supported cooperative work (CSCW)','Collaboration in XR','Virtual and physical agents','Embodied agents','Extended reality','Human-computer interaction','Human-robot interaction','Simulation','Virtual production'],
     sameAs:socials.slice(1).map(([,url])=>url)};
   const article = {'@type':'ScholarlyArticle',headline:p.title,datePublished:p.year,
     url:p.url,identifier:p.doi,isPartOf:{'@type':'PublicationVolume',name:p.booktitle},

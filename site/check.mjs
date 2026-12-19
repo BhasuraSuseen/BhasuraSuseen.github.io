@@ -23,7 +23,9 @@ assert.equal(profileLinks.match(/<a href=/g)?.length,5);
 assert.doesNotMatch(profileLinks,/<svg/);
 assert.ok(home.includes('Visual Computing &amp; Interactive Media (VCIM)'));
 assert.ok(home.includes('Department of Visualization (VizLab)'));
-assert.ok(home.includes('into the motion and behavior of virtual and physical agents'));
+const intro=home.split('<div class="bio">')[1].split('<details>')[0].replace(/<[^>]+>/g,'');
+assert.ok(intro.includes('AI and multimodal XR interaction can translate human intent into the motion and behavior of virtual and physical agents'));
+assert.ok(intro.includes('computer-supported cooperative work (CSCW) in XR'));
 assert.equal((await read('/round-15.svg')).match(/<circle /g)?.length,15);
 const logo=await read('/mark.svg');
 const radii=[...logo.matchAll(/<circle [^>]*r="([^"]+)"/g)].map(m=>m[1]);
@@ -63,11 +65,13 @@ assert.ok(home.includes('VGSA PhD representative'));
 assert.ok(pages.get('/cv/').includes('Visualization Graduate Student Association'));
 for (const [path,html] of pages) {
   if(path!=='/'&&path!=='/cv/'){
-    assert.match(html,/<div class="feature( film)?">/,path);
+    assert.match(html,/<div class="feature( film)?" data-shape=/,path);
+    const caption=html.split('class="feature-caption"')[1].split('class="overview"')[0];
+    assert.ok(caption.includes('<h1>') && caption.includes('class="summary"'),path);
     assert.ok(html.indexOf('class="feature')<html.indexOf('class="overview"'),path);
     assert.match(html,/rel="prev"/,path);
     assert.match(html,/rel="next"/,path);
-    if(html.includes('data-player='))assert.ok(html.includes('src="/player.js"'),path);
+    if(html.includes('data-player='))assert.ok(html.includes('src="/player.js?v=2"'),path);
   }
   for (const [,ref] of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
     const url=new URL(ref,origin+path);

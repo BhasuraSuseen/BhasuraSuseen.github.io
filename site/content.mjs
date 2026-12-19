@@ -8,7 +8,7 @@ export const poster = 'https://pvfa.tamu.edu/faculty-research-and-creative-works
 export const vcim = 'https://pvfa.tamu.edu/academics/visualization-program/ph-d-in-visual-computing-and-interactive-media/';
 export const lab = 'https://vvai-lab.github.io/people/';
 export const pdf = '/assets/pdf/Bhasura_Gunawardhana_CV.pdf';
-export const description = 'VCIM PhD student at Texas A&M studying interactive computer graphics, AI, human intent, virtual and physical agents, XR interaction and virtual production.';
+export const description = 'VCIM PhD student at Texas A&M researching interactive computer graphics, AI and multimodal XR interaction for virtual production, and collaboration in XR (CSCW).';
 
 // ID matches the original collection and filename (m = myprojects, t = technical).
 // Short labels keep the timeline readable on small screens.

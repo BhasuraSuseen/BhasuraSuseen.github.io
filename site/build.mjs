@@ -69,10 +69,9 @@ async function project([id,year,title,type,group,summary,short]) {
     .replace(/Engnine/g,'Engine').replace(/Desing/g,'Design').replace(/Premire/g,'Premiere').replace(/integraion/g,'integration');
   if (text.includes('{%')) throw Error('Unsupported include in '+slug);
   const body=`<article class="detail">
-    ${await opening({id,title,type,year,img,video:demo})}
-    <div class="overview"><h2>Overview</h2>
+    ${await opening({id,title,type,year,img,video:demo,summary})}
+    <div class="overview">
     ${id==='t2'?`<p class="byline">${thesis.author}</p>`:''}
-    <p class="summary">${escape(summary)}</p>
     ${id==='t2'?`<a class="out" href="${thesis.url}">Read the thesis at UCSC ${icon('external')}</a>`:''}
     ${redirect?`<a class="out" href="${redirect}">View ${id==='m22'?'film and credits':'on Behance'} ${icon('external')}</a>`:''}
     </div>
@@ -81,7 +80,7 @@ async function project([id,year,title,type,group,summary,short]) {
       <figcaption>Production photo from <a href="${redirect}">Sixth Side</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure>`:''}
   </article>`;
   const photo='/media/feature-'+id+'.webp';
-  await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,extra:demo?'<script src="/player.js" defer></script>':'',
+  await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,extra:demo||id==='m22'?'<script src="/player.js?v=2" defer></script>':'',
     schema:{'@type':'CreativeWork',name:title,award:recognition[id],description:summary,creator:{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
   return {id,year,title,type,group,short,img,url,abstract,advisors};
 }
