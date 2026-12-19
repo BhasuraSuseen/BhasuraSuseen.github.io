@@ -1,6 +1,6 @@
 import { readFile, stat } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-import { origin, projects } from './content.mjs';
+import { origin, projects, recognition } from './content.mjs';
 
 const read = path => readFile('_site'+path,'utf8');
 const sitemap=await read('/sitemap.xml');
@@ -18,10 +18,17 @@ for (const [,location] of sitemap.matchAll(/<loc>(.*?)<\/loc>/g)) {
 }
 assert.equal(pages.size,projects.length+2);
 const home=pages.get('/');
-const branchLinks=[...home.matchAll(/<li class="leaf" data-kind="[^"]*Projects[^"]*">\s*<a href="([^"]+)"/g)].map(m=>m[1]);
-const galleryLinks=[...home.matchAll(/<a href="([^"]+)" data-group=/g)].map(m=>m[1]);
-assert.equal(galleryLinks.length,projects.length);
-assert.deepEqual(branchLinks.sort(),galleryLinks.sort(),'Every gallery project needs one timeline branch');
+const dots=[...home.matchAll(/data-id="([^"]+)" data-kind="([^"]+)"/g)];
+assert.equal(new Set(dots.map(m=>m[1])).size,dots.length);
+const awardIds=dots.filter(m=>m[2].includes('Awards')).map(m=>m[1]);
+assert.deepEqual(awardIds.sort(),Object.keys(recognition).sort());
+assert.equal(home.match(/class="distinction"/g)?.length,awardIds.length);
+assert.equal([...pages.values()].filter(html=>html!==home && html.includes('class="distinction"')).length,awardIds.length);
+const included=projects.map(p=>p[0]).filter(id=>!['m6','m11','m18'].includes(id));
+assert.deepEqual(dots.filter(m=>m[2].includes('Projects')).map(m=>m[1]).sort(),included.sort());
+assert.equal([...home.matchAll(/<a href="([^"]+)" data-group=/g)].length,projects.length);
+for(const tag of ['Conference','Thesis']) assert.ok(home.includes(`<span>${tag}</span>`));
+for(const file of ['bamboo.js','open-sans.woff2']) assert.ok((await stat('_site/'+file)).size);
 for (const [path,html] of pages) {
   for (const [,ref] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     const url=new URL(ref,origin+path);

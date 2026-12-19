@@ -1,8 +1,8 @@
 import {readFile,writeFile,copyFile,mkdir,cp} from 'node:fs/promises';
 import {dirname} from 'node:path';
 import {parse} from 'yaml';
-import {layout,escape,icon} from './layout.mjs';
-import {name,origin,projects,pdf,description,scholar} from './content.mjs';
+import {layout,escape,icon,distinction} from './layout.mjs';
+import {name,origin,projects,pdf,description,scholar,thesis,recognition} from './content.mjs';
 import {images} from './images.mjs';
 import {homepage} from './home.mjs';
 
@@ -50,8 +50,9 @@ async function project([id,year,title,type,group,summary,short]) {
   if (text.includes('{%')) throw Error('Unsupported include in '+slug);
   const body=`<article class="detail">
     <a class="return" href="/#portfolio">${icon('arrow')} Projects</a>
-    <p class="eyebrow">${escape(type)} · ${year}</p><h1>${escape(title)}</h1>
+    <p class="eyebrow">${escape(type)} · ${year}</p><h1>${escape(title)}</h1>${distinction(id)}
     <p class="summary">${escape(summary)}</p>
+    ${id==='t2'?`<a class="out" href="${thesis.url}">Read the thesis at UCSC ${icon('external')}</a>`:''}
     ${redirect?`<a class="out" href="${redirect}">View ${id==='m22'?'film and credits':'on Behance'} ${icon('external')}</a>`:''}
     ${!figure?`<img class="cover" src="/media/${id}.webp" width="780" height="480" alt="${escape(title)}">`:''}
     <div class="story">${text}</div>
@@ -60,7 +61,7 @@ async function project([id,year,title,type,group,summary,short]) {
   </article>`;
   const photo='/media/'+id+'.webp';
   await page(url,layout({body,url,title:title+' | '+name,description:summary,photo,
-    schema:{'@type':'CreativeWork',name:title,description:summary,creator:{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
+    schema:{'@type':'CreativeWork',name:title,award:recognition[id],description:summary,creator:{'@type':'Person',name,url:origin+'/'},dateCreated:String(year),image:origin+photo,url:origin+url}}));
   return {id,year,title,type,group,short,img,url};
 }
 
@@ -84,11 +85,11 @@ async function cv(){
 }
 
 await mkdir('_site/assets',{recursive:true});
-for (const file of ['style.css','home.js','mark.svg']) await copyFile('site/'+file,'_site/'+file);
+for (const file of ['style.css','home.js','bamboo.js','mark.svg']) await copyFile('site/'+file,'_site/'+file);
 await cp('site/marks','_site/marks',{recursive:true});
-const font='node_modules/@fontsource-variable/inter/';
-await copyFile(font+'files/inter-latin-wght-normal.woff2','_site/inter.woff2');
-await copyFile(font+'LICENSE','_site/inter-license.txt');
+const font='node_modules/@fontsource-variable/open-sans/';
+await copyFile(font+'files/open-sans-latin-wght-normal.woff2','_site/open-sans.woff2');
+await copyFile(font+'LICENSE','_site/open-sans-license.txt');
 for(const dir of ['img','pdf']) await cp('assets/'+dir,'_site/assets/'+dir,{recursive:true});
 await save('/.nojekyll','');
 const p=publication(await read('_bibliography/papers.bib'));
@@ -113,6 +114,7 @@ await save('/llms.txt',`# ${name}
 - [CV](${origin}/cv/)
 - [Google Scholar](${scholar})
 - [${p.title}](${p.url}) — ${p.authors.join(', ')}. IEEE ISMAR ${p.year}. [PDF](${p.pdf})
+- [${thesis.title}](${thesis.url}) — ${thesis.author}. BSc (Hons) thesis, ${thesis.institution}, January 2019. [PDF](${thesis.pdf})
 
 ## Projects
 

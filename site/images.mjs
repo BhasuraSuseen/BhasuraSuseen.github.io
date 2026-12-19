@@ -4,23 +4,6 @@ import { mkdir } from 'node:fs/promises';
 const output = '_site/media';
 export const paper = 'assets/img/publication_preview/TwardsUserAwareInteractiveAgents.png';
 
-// A small wireframe stage for the mixed reality research poster.
-const stage = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
-  <defs>
-    <linearGradient id="sky" x2="0.3" y2="1"><stop stop-color="#100f2d"/><stop offset="1" stop-color="#6634ac"/></linearGradient>
-    <linearGradient id="box" x2="1" y2="1"><stop stop-color="#c3bbff"/><stop offset="1" stop-color="#ff60e4"/></linearGradient>
-  </defs>
-  <rect width="240" height="240" fill="url(#sky)"/>
-  <g fill="none" stroke="#e9ccff" stroke-width="1.3" opacity=".46">
-    ${Array.from({length:15},(_,i)=>`<path d="M-40 ${86+i*13}l320 150M280 ${86+i*13}l-320 150"/>`).join('')}
-  </g>
-  <g stroke-linejoin="round" stroke-width="3" stroke="#fff">
-    <path fill="url(#box)" d="M120 40L52 74l68 36 68-36Z"/>
-    <path fill="#9249e5" d="M52 74v78l68 38v-80Z"/>
-    <path fill="#4926b5" d="M188 74v78l-68 38v-80Z"/>
-    <path fill="none" stroke-width="1.5" d="M86 57l68 35v79M154 57L86 92v79M52 113l68 38 68-38"/>
-  </g></svg>`);
-
 export async function images(projects, gallery) {
   await mkdir(output, {recursive:true});
   const thumb = (source,id,width,height,opts={}) => sharp(source).rotate()
@@ -28,7 +11,7 @@ export async function images(projects, gallery) {
 
   await thumb('assets/img/prof_pic.jpg','portrait',560,604,{position:'bottom'});
   await thumb(paper,'agents',500);
-  const dots = {stage, paper, gameClass:'assets/img/got_2.jpg', crew:'site/sixth-side-crew.jpg'};
+  const dots = {paper};
   for (const p of projects) {
     dots[p.id] = p.img;
     await thumb(p.img,p.id,780,480);

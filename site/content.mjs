@@ -7,7 +7,7 @@ export const github = 'https://github.com/BhasuraSuseen';
 export const poster = 'https://pvfa.tamu.edu/faculty-research-and-creative-works/research-and-creative-works-day/';
 export const lab = 'https://vvai-lab.github.io/people/';
 export const pdf = '/assets/pdf/Bhasura_Gunawardhana_CV.pdf';
-export const description = 'I study interactive computer graphics and AI-assisted animation at Texas A&M University. My work explores how AI can translate human intent into motion and how film crews can collaborate in mixed reality for virtual production.';
+export const description = 'I study interactive computer graphics and AI-assisted animation at Texas A&M University. I explore human intent and motion in virtual and physical agents, multimodal XR interaction, and collaboration in virtual production.';
 
 // ID matches the original collection and filename (m = myprojects, t = technical).
 // Short labels keep the timeline readable on small screens.
@@ -43,48 +43,83 @@ export const projects = [
   ['m10', 2009, 'The Statue Thieves', 'Theatre', 'Film & 3D', 'Acting and set design for a school theatre production.','Statue Thieves'],
 ];
 
-export const news = [
-  ['2026-02', 'Feb 2026', `My poster on <a href="${poster}">shared mixed reality workspaces</a> was part of Texas A&amp;M’s Research &amp; Creative Works Day.`],
-  ['2025-09', 'Fall 2025', `I joined the <a href="${lab}">VVAI Lab</a> at Texas A&amp;M to study mixed reality for virtual production.`],
-  ['2025', 'Summer 2025', 'I led workshops on virtual scouting and motion capture in the <a href="/cv/#virtual-production-experience">Summer Industry Course</a>.'],
-  ['2025', 'Spring 2025', 'I wrote and co-directed <a href="/myprojects/22_myproject/">Sixth Side</a>, a virtual production teaser filmed on an LED stage.'],
-  ['2024-10', 'Oct 2024', 'Our <a href="#publications">paper on interactive virtual agents</a> appeared at IEEE ISMAR 2024.'],
-  ['2024-08', 'Aug 2024', 'I started my PhD at <a href="/cv/#education">Texas A&amp;M University</a> after completing my MS at the University of Houston.'],
-];
-
-// The axis runs backwards. Month boundaries come from the CV. The school
-// segment describes the earlier years shown, without assuming enrollment dates.
-export const periods = [
-  ['Texas A&M University','PhD student','tamu','Aug 2024 – present',2024,8,'/cv/#education'],
-  ['University of Houston','MSc in Computer Science','houston','Aug 2022 – Aug 2024',2022,8,'/cv/#education'],
-  ['SimCentric Technologies','Software engineer → Senior software engineer','sim','Feb 2019 – Jul 2022',2019,2,'/cv/#work-experience'],
-  ['University of Colombo','BSc (Hons) in Computer Science','colombo','Feb 2015 – Feb 2019',2015,2,'/cv/#education'],
-  ['Royal College, Colombo','High school','royal','Before 2015',null,null,'/cv/#leadership'],
-];
-
-// A single event can belong to multiple filters. Related distinctions are
-// part of the project itself, even when the work spanned more than one year.
-export const distinctions={
-  t1:['2019–22','Epic MegaGrant'],
-  m8:['2017–18','Spiralation startup program'],
-  t12:['2016','Imagine Cup · Innovation runner-up'],
-  m9:['2016','Imagine Cup · Games finalist'],
-  m7:['2015','Imagine Cup · Games 2nd runner-up'],
-  m5:['2011','Best Direction & Best Script'],
+export const thesis = {
+  title:'Simulation of Climbing Plants with Twining Behaviour',
+  author:'K. M. Bhasura Suseen Gunawardhana',
+  institution:'University of Colombo School of Computing',
+  date:'2019-01',
+  url:'https://dl.ucsc.cmb.ac.lk/jspui/handle/123456789/4193',
+  pdf:'https://dl.ucsc.cmb.ac.lk/jspui/bitstream/123456789/4193/1/2014CS042.pdf',
+  abstract:'How does a climbing plant find a support and wrap around it? I used time-lapse observations and measurements to model how a growing stem bends and twists. The simulation uses position-based dynamics and contact with supports to reproduce twining in real time.',
 };
 
-export const milestones=[
-  [2026,'VVAI Lab','Research','vvai','#about','Interactive graphics & AI-assisted animation','Current'],
-  [2026,'MR poster','Research','stage',poster,'Shared mixed reality workspaces','Feb 2026'],
-  [2025,'Industry course','Work','crew','/cv/#teaching-experience','Unreal Engine technician & teaching assistant','Summer 2025'],
-  [2024,'ISMAR',['Papers','Research'],'paper','#publications','User-aware virtual agents · Conversation animation synthesis','Oct 2024'],
-  [2024,'VPI','Work','tamu','/cv/#research-experience','Research assistant · Virtual Production Institute','Aug 2024 – present'],
-  [2022,'Teaching','Work','houston','/cv/#teaching-experience','Instructional assistant · University of Houston','2022–24'],
-  [2020,'Lecturer','Work','gameClass','/cv/#teaching-experience','Game design · Academy of Design','Feb – Jul 2020'],
-  [2017,'Synopsys','Work','synopsys','/cv/#work-experience','R&D internship','Aug 2017 – Jan 2018'],
-  [2012,'Senior prefect','Leadership','royal','/cv/#leadership','Royal College','2012–13'],
-  [2011,'Astronomy','Leadership','astro','/cv/#leadership','Chairman · Royal College Astronomical Society','2011'],
-  [2010,'Drama Society','Leadership','royal','/cv/#leadership','Assistant chairman · Sinhala Drama Society','2010'],
+export const news = [
+  ['2026-02', 'Feb 2026', `We presented our <a href="${poster}">Shared VP poster</a> at Texas A&amp;M’s Research &amp; Creative Works Day.`],
+  ['2025-08', 'Aug 2025', 'I joined the <a href="/cv/#education">VCIM PhD program</a> at Texas A&amp;M.'],
+  ['2025', 'Summer 2025', 'I taught virtual scouting and motion capture in the <a href="/cv/#virtual-production-experience">Summer Industry Course</a>.'],
+  ['2025', 'Spring 2025', 'I wrote and co-directed <a href="/myprojects/22_myproject/">Sixth Side</a>, a virtual production teaser.'],
+  ['2025-01', 'Jan 2025', `I joined Dr. Wai Tong’s <a href="${lab}">VVAI Lab</a>.`],
+  ['2024-10', 'Oct 2024', 'Our <a href="#publications">paper on interactive virtual agents</a> appeared at IEEE ISMAR 2024.'],
+  ['2024-08', 'Aug 2024', 'I joined Texas A&amp;M’s <a href="/cv/#research-experience">Virtual Production Institute</a> after my MSc at the University of Houston.'],
+];
+
+export const recognition = {
+  t1:'Epic MegaGrant recipient',
+  m8:'Spiralation startup program · Selected',
+  t12:'Imagine Cup Sri Lanka · 1st runner-up, Innovation',
+  m9:'Imagine Cup Sri Lanka · Finalist, Games',
+  m7:'Imagine Cup Sri Lanka · 2nd runner-up, Games',
+  m5:'Best Direction & Best Script · 4 awards',
+};
+
+// Curated reading order. A project ID reuses its gallery image and URL.
+// The optional final values override the destination, or add a logo.
+export const timelineEvents = [
+  ['shared','Shared VP poster','Feb 2026','top','Research','Shared mixed reality workspaces for collaboration in virtual film production',poster],
+  ['vcim','Joined VCIM PhD','Aug 2025','bottom','Education','Joined the Visual Computing & Interactive Media PhD program','/cv/#education','tamu'],
+  ['sic','SIC','Summer 2025','top','Work','Summer Industry Course · Unreal Engine technician and TA','/cv/#teaching-experience'],
+  ['lab','Joined VVAI Lab','Jan 2025','bottom','Research','Joined Dr. Wai Tong’s lab',lab,'vvai'],
+  ['m22','Sixth Side','Spring 2025','top','Projects','Writer and co-director · Virtual production teaser'],
+  ['m21','Look Dev class','2025','bottom','Projects','Look development class · Canvas Backpack'],
+  ['m20','FrogSized','Fall 2024','top','Projects','3D modeling and animation class'],
+  ['vpi','VPI','Aug 2024','bottom','Work','Research assistant · Virtual Production Institute','/cv/#research-experience'],
+  ['tamu','Joined Texas A&M','Aug 2024','top','Education','Joined Texas A&M University','/cv/#research-experience','tamu'],
+  ['paper','ISMAR paper','Oct 2024','top','Research Publications','User-aware interactive virtual agents in VR','#gunawardhana2024toward'],
+  ['msc','MSc graduation','Aug 2024','bottom','Education','MSc in Computer Science · University of Houston','/cv/#education','houston'],
+  ['uh','Started MSc at UH','Aug 2022','top','Education','Joined the University of Houston graduate program','/cv/#education','houston'],
+  ['t3','VR volume','Fall 2023','bottom','Projects Research','Data visualization class · Interactive medical volume rendering'],
+  ['ta','Graphics TA','2023–24','top','Work','Instructional assistant · Interactive Computer Graphics','/cv/#teaching-experience'],
+  ['t4','Face detection','Spring 2023','bottom','Projects Research','Computer vision class · Face detection at long distances'],
+  ['m4','Banking ad','May 2022','bottom','Projects','3D animation for a digital banking service'],
+  ['t1','SAF-TAC · Epic MegaGrant','2019–22','top','Projects Awards','Epic MegaGrant · Multiplayer VR and desktop training simulation'],
+  ['m17','Speech Olympiad','2022','bottom','Projects','Opening film · Director and editor'],
+  ['m15','SIMUI','2021','bottom','Projects','SAF-TAC interface design'],
+  ['m1','VR archery','Dec 2020','bottom','Projects','All Elephants Go to Heaven · Epic MegaJam'],
+  ['m2','Under the Ice','Jul 2020','bottom','Projects','Multiplayer game · Unreal Spring Jam'],
+  ['lecturer','Game design','2020','bottom','Work','Visiting lecturer · Academy of Design','/cv/#teaching-experience'],
+  ['sim','Joined SimCentric','Feb 2019','top','Work','Joined SimCentric as a software engineer · Promoted to senior engineer in 2021','/cv/#work-experience','sim'],
+  ['bsc','BSc graduation','Feb 2019','bottom','Education','BSc (Hons) in Computer Science · University of Colombo','/cv/#education','colombo'],
+  ['t2','Twining plants','Jan 2019','top','Research Projects Publications','Undergraduate thesis · Biomechanical simulation of climbing plants','#twining-thesis'],
+  ['t5','SIMS','2018','bottom','Projects','Smart Institute Management Solution'],
+  ['m8','Bamboo Game','2017–18','top','Projects Awards','Selected for the Spiralation startup support program'],
+  ['synopsys','Synopsys','2017–18','bottom','Work','Six-month research and development internship','/cv/#work-experience','synopsys'],
+  ['m3','3D creature','2017','bottom','Projects','Sculpting, rigging and animation'],
+  ['m12','Ninnada','2017','bottom','Projects','Concert graphics'],
+  ['t12','Measure Wire','2016','top','Projects Awards','Imagine Cup Sri Lanka · Innovation, first runner-up'],
+  ['m9','Game of Thoughts','2016','top','Projects Awards','Imagine Cup Sri Lanka · Games finalist'],
+  ['t6','Hospital office','2016','bottom','Projects','Panadura Base Hospital management system'],
+  ['m16','Romenthe','2016','bottom','Projects','Writer and director · A Journey of a Lifetime'],
+  ['m7','LOL Game','2015','top','Projects Awards','Imagine Cup Sri Lanka · Games, second runner-up'],
+  ['m13','IEEE graphics','2015','bottom','Projects','Student branch graphic design'],
+  ['colombo','UCSC','Feb 2015','top','Education','Joined the University of Colombo School of Computing','/cv/#education','colombo'],
+  ['m14','Film posters','2014','bottom','Projects','Minimalist graphic design'],
+  ['prefect','Senior prefect','2012–13','top','Leadership','Royal College, Colombo','/cv/#leadership','royal'],
+  ['m19','Set design','2013','bottom','Projects','Stage design and live mime choreography'],
+  ['astro','Astronomy','2011','top','Leadership','Chairman · Royal College Astronomical Society','/cv/#leadership'],
+  ['m5','Right Is Wrong','2011','bottom','Projects Awards','Best Direction and Best Script · Theatre'],
+  ['drama','Drama Society','2010','bottom','Leadership','Assistant chairman · Sinhala Drama Society','/cv/#leadership'],
+  ['m10','Statue Thieves','2009','bottom','Projects','Acting and set design'],
+  ['royal','Royal College','High school','top','Education','Royal College, Colombo','/cv/#leadership','royal'],
 ];
 
 // The project grid pairs the medium with the contribution or method.

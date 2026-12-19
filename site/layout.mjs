@@ -1,7 +1,11 @@
-import { name, origin, email, pdf, github, scholar, linkedin } from './content.mjs';
+import { name, origin, email, pdf, github, scholar, linkedin, recognition } from './content.mjs';
 
 export const escape = str => String(str).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+export function distinction(id) {
+  return recognition[id]?`<strong class="distinction">${icon('medal')}${escape(recognition[id])}</strong>`:'';
+}
 const paths = {
+  medal:'<circle cx="12" cy="9" r="6.5"/><path d="m8 14-2 8 6-3 6 3-2-8"/>',
   arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
   up:'<path d="M12 21V3m-7 7 7-7 7 7"/>',
   external:'<path d="M5 19 19 5M6 5h13v13"/>',
@@ -19,7 +23,7 @@ export const socials = [
   ['mail','Email','mailto:'+email],['scholar','Google Scholar',scholar],['github','GitHub',github],
   ['linkedin','LinkedIn',linkedin],['youtube','YouTube','https://www.youtube.com/@azimotion2708']
 ];
-const nav = [['about','About'],['timeline','Connecting Dots'],['news','News'],['publications','Papers'],['portfolio','Projects']];
+const nav = [['about','About'],['timeline','Connecting Dots'],['news','News'],['publications','Publications'],['portfolio','Projects']];
 
 export function layout({title,description,url,body,photo='/media/portrait.webp',schema,extra=''}) {
   const home = url==='/';
@@ -39,11 +43,11 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <meta property="og:image" content="${origin}${photo}">
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
 <link rel="icon" href="/mark.svg">
-<link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=3">
+<link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=4">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script src="/home.js?v=3" defer></script>':''}
+${home?'<script src="/home.js?v=4" defer></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

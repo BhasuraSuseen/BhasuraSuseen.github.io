@@ -13,7 +13,7 @@
   contents:
     - title: "PhD in Visual Computing & Interactive Media"
       institution: "Texas A&M University — College Station, TX, USA"
-      year: "Aug 2024 - Present"
+      year: "Aug 2025 - Present"
       maindescription: "GPA 4.0/4.0 (Expected Graduation May 2028)"
     - title: "MS in Computer Science"
       institution: "University of Houston — TX, USA"
@@ -43,6 +43,7 @@
   type: list
   contents:
     - 'Gunawardhana, B.S., Zhang, Y., Sun, Q. and Deng, Z., 2024, October. <a href="https://bhasurasuseen.github.io/publications/">Toward User-Aware Interactive Virtual Agents: Generative Multi-Modal Agent Behaviors in VR</a>. In 2024 IEEE International Symposium on Mixed and Augmented Reality (ISMAR) (pp. 1068-1077). IEEE.'
+    - 'Gunawardhana, K. M. Bhasura Suseen. <a href="https://dl.ucsc.cmb.ac.lk/jspui/handle/123456789/4193">Simulation of Climbing Plants with Twining Behaviour</a>. BSc (Hons) thesis, University of Colombo School of Computing, January 2019.'
 
 - title: Research Experience
   type: time_table
@@ -51,7 +52,7 @@
       institution: "College of Performance, Visualization & Fine Arts, Texas A&M University"
       year: "Aug 2024 - Present"
       description:
-        - "VVAI Lab: Developing a Mixed Reality Digital Twin Framework for Training, Accessibility, and Pipeline Optimization in Virtual Production."
+        - "VVAI Lab (Jan 2025 - Present): Developing a Mixed Reality Digital Twin Framework for Training, Accessibility, and Pipeline Optimization in Virtual Production."
         - "Assisted Summer Industry Course (SIC) 2025 by troubleshooting technical problems related to the Unreal Engine pipeline. Developed TechViz tools. Conducted mini workshops on Virtual Scouting, Virtual Camera, Motion and Facial Capture."
         - "Assisted in building and configuring the initial virtual production stages for VPI, including ICVFX workflows with a large LED volume, cinema cameras, motion tracking systems, and real-time rendering software."
     - title: "VR Agent Conversation Animation Synthesis"
