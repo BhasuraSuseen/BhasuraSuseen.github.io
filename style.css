@@ -61,7 +61,8 @@ select{appearance:none;text-align:right;padding:8px 22px 8px 4px}
 .rail{overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#e4dbe4 transparent}
 .rail:not(.at-end){mask-image:linear-gradient(to right,black calc(100% - 25px),transparent)}
 .rail ol{display:flex;position:relative;gap:22px;width:max-content;list-style:none;padding:0;height:120px}
-.rail ol:before{content:"";position:absolute;left:22px;width:calc(var(--line-end,100%) - 22px);height:1px;top:50%;background:#d699d3}
+.rail ol:before{content:"";position:absolute;left:5px;width:calc(var(--line-end,100%) - 5px);height:1px;top:50%;background:#d699d3}
+.rail ol:after{content:"";position:absolute;left:1px;top:50%;transform:translateY(-50%);width:6px;height:6px;border-radius:50%;border:1.5px solid var(--purple);background:white}
 .event{width:max-content;position:relative;flex:none;height:100%}
 .packed .event{position:absolute;top:0}
 .event:before,.event:after{position:absolute;content:"";left:22px;top:50%;height:17px;width:1px;background:#d699d3}
