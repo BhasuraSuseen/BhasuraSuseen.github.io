@@ -1,6 +1,6 @@
 # Bhasura Suseen Gunawardhana
 
-> I study interactive computer graphics and AI-assisted animation at Texas A&M University. My research explores how AI can translate human intent into motion while keeping creators in control of embodied agents.
+> I study interactive computer graphics and AI-assisted animation at Texas A&M University. My work explores how AI can translate human intent into motion and how film crews can collaborate in mixed reality for virtual production.
 
 ## Research
 
