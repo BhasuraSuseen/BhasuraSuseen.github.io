@@ -49,7 +49,7 @@ function animate(svg){
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const path=svg.querySelector('path');
   const groups=[...svg.querySelectorAll('[data-face]')];
-  let turn=0,timer,frame;
+  let turn=0,timer,frame,manualTurn=false;
   function draw(progress){
     const {outline,visible}=pose(turn,progress);
     path.setAttribute('d',outline);
@@ -61,10 +61,17 @@ function animate(svg){
   }
   function schedule(manual=false){
     clearTimeout(timer);
-    cancelAnimationFrame(frame);
-    if(motion.matches)turn=0;
-    draw(0);
+    manualTurn=false;
+    // A scroll normally just resets the timer. Redraw only if a turn was
+    // interrupted or completed, or the user enabled reduced motion.
+    if(frame!=null||motion.matches){
+      cancelAnimationFrame(frame);
+      frame=null;
+      if(motion.matches)turn=0;
+      draw(0);
+    }
     if(document.hidden||motion.matches)return;
+    manualTurn=manual;
     timer=setTimeout(()=>{
       const start=performance.now();
       function tick(now){
@@ -80,6 +87,13 @@ function animate(svg){
       }
       frame=requestAnimationFrame(tick);
     },manual?0:4600);
+  }
+  if(document.querySelector('.gallery')){
+    function deferShuffle(){
+      if(!manualTurn&&!motion.matches&&!document.hidden)schedule();
+    }
+    window.addEventListener('wheel',deferShuffle,{passive:true});
+    document.addEventListener('scroll',deferShuffle,{passive:true,capture:true});
   }
   document.addEventListener('die:roll',()=>schedule(true));
   motion.addEventListener('change',()=>schedule());
