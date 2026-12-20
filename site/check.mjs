@@ -130,7 +130,7 @@ assert.ok(home.includes('VGSA PhD representative'));
 assert.ok(pages.get('/cv/').includes('Visualization Graduate Student Association'));
 for (const [path,html] of pages) {
   assert.ok(html.includes('href="/mark.svg"'),path);
-  assert.ok(html.includes('src="/die.js?v=2"'),path);
+  assert.ok(html.includes('src="/die.js?v=3"'),path);
   if(path!=='/'&&path!=='/cv/'){
     assert.match(html,/<div class="feature( film)?" data-shape=/,path);
     const caption=html.split('class="feature-caption"')[1].split('class="overview"')[0];

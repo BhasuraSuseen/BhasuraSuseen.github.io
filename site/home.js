@@ -129,7 +129,12 @@ for(const button of filters.children){
   };
 }
 document.addEventListener('die:turn',()=>{
-  if(selected==='All')deal();
+  if(selected!=='All'||motion.matches)return;
+  // The gallery can peek above the fold on the home page. Hold its order
+  // when it fills the reading area or a visitor is interacting with it.
+  if(portfolio.matches(':hover')||portfolio.querySelector(':focus-visible'))return;
+  if(scrollY>0&&portfolio.getBoundingClientRect().top<innerHeight*.6)return;
+  deal();
 });
 
 for(const toggle of document.querySelectorAll('.paper-toggle')){

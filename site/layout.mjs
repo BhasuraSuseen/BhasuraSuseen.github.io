@@ -51,12 +51,12 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <meta property="og:image" content="${origin}${photo}">
 <meta name="twitter:card" content="${home?'summary':'summary_large_image'}">
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
-<script type="module" src="/die.js?v=2"></script>
+<script type="module" src="/die.js?v=3"></script>
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css?v=16">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script type="module" src="/home.js?v=15"></script>':''}
+${home?'<script type="module" src="/home.js?v=16"></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
