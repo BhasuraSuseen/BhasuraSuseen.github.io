@@ -52,7 +52,7 @@ function pack(){
   const end=Math.max(0,width-viewport);
   stops=stops.filter(x=>x<end);
   stops.push(end);
-  track.style.setProperty('--line-end',Math.max(0,cursor-step+22)+'px');
+  track.style.setProperty('--line-end',`calc(${Math.max(0,cursor-step)}px + var(--axis))`);
   limits();
 }
 function filterTimeline(){
