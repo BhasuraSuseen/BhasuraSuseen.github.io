@@ -84,6 +84,12 @@ for(const html of [entry,thesisPage]) assert.ok(html.includes('Dr. Chathura Jaya
 const abstract=entry.split('<summary>Abstract</summary>')[1].split('</details>')[0];
 assert.equal(abstract.match(/<p>/g)?.length,3);
 assert.ok(abstract.length>1700&&thesisPage.includes(abstract));
+const sectionOrder=['about','news','publications','timeline','portfolio'];
+assert.deepEqual([...home.matchAll(/<section id="([^"]+)"/g)].map(m=>m[1]),sectionOrder);
+for (const html of pages.values()) {
+  const nav=html.match(/<nav[^>]*>(.*?)<\/nav>/s)[1];
+  assert.deepEqual([...nav.matchAll(/href="\/?#([^"]+)"/g)].map(m=>m[1]),sectionOrder);
+}
 const dots=[...home.matchAll(/data-id="([^"]+)" data-kind="([^"]+)"/g)];
 assert.equal(new Set(dots.map(m=>m[1])).size,dots.length);
 const dotIds=dots.map(m=>m[1]);
@@ -107,11 +113,11 @@ for(const [id,start,host] of [[24,3321,'www.youtube-nocookie.com'],[25,12,'video
   assert.ok(html.includes('"contributor":{"@type":"Person"'));
   assert.ok(html.includes('Summer 2025') && html.includes(`data-player="https://${host}/`));
 }
-for(const [id,title] of [[23,'Look Dev Final'],[21,'Look Dev Backpack']]){
+for(const [id,title,label] of [[23,'Look Dev Final','Look dev · Still life'],[21,'Look Dev Backpack','Look dev · Backpack']]){
   const html=pages.get(`/myprojects/${id}_myproject/`);
   assert.ok(html.includes(`<h1>${title}</h1>`));
   assert.ok(html.includes('Spring 2025') && html.includes('Class project'));
-  assert.ok(home.includes(`${title}<small>Spring 2025</small>`));
+  assert.ok(home.includes(`${label}<small>Spring 2025</small>`));
 }
 const stillLife=pages.get('/myprojects/23_myproject/');
 assert.equal(stillLife.split('class="passes"')[1].split('</div>')[0].match(/<a /g).length,5);

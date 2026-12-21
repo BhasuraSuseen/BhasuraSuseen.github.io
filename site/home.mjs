@@ -1,5 +1,5 @@
 import {groups,mix} from './mix.js';
-import {name, origin, email, scholar, lab, vcim, news, timelineEvents, thesis, contributions, description} from './content.mjs';
+import {name, origin, email, scholar, lab, vcim, news, timelineEvents, milestoneSize, thesis, contributions, description} from './content.mjs';
 import {layout, escape, icon, socials, distinction} from './layout.mjs';
 
 const bio = `<section id="about" aria-labelledby="name">
@@ -29,10 +29,11 @@ function timeline(items) {
     const url=link || project.url;
     const photo=project||id==='paper'?'/media/dot-'+id:id==='astro'?'/marks/astro':'/marks/scene-'+id;
     const info=escape(date+' · '+detail);
+    const size=milestoneSize(id,kinds);
     return `<li class="event ${side}" data-id="${id}" data-kind="${kinds}">
       <a href="${url}" title="${info}" aria-label="${escape(label)} · ${info}">
-        <span class="photo"><img loading="lazy" src="${photo}.webp" alt="" width="42" height="42">
-          ${logo?`<img class="badge" loading="lazy" src="/marks/${logo}.webp" alt="" width="20" height="20">`:''}
+        <span class="photo"><img loading="lazy" src="${photo}.webp" alt="" width="${size}" height="${size}">
+          ${logo?`<img class="badge" loading="lazy" src="/marks/${logo}.webp" alt="" width="15" height="15">`:''}
         </span>
         <span class="label">${escape(label)}${kinds.includes("Awards")?icon("medal"):""}<small>${escape(date)}</small></span>
       </a>
@@ -117,5 +118,5 @@ export function homepage(items,p) {
     encoding:{'@type':'MediaObject',contentUrl:p.pdf,encodingFormat:'application/pdf'}};
   return layout({title:name+' | Interactive Computer Graphics & AI · VCIM, Texas A&M',description,url:'/',
     schema:{'@graph':[person,article,{'@type':'Thesis',name:thesis.title,author:{'@id':person['@id']},dateCreated:thesis.date,url:thesis.url,educationalLevel:'Bachelor of Science (Honours)',sourceOrganization:{'@type':'CollegeOrUniversity',name:thesis.institution}},{'@type':'ProfilePage',url:origin+'/',mainEntity:{'@id':person['@id']}}]},
-    body:bio+timeline(items)+updates+publications(p,items.find(item=>item.id==='t2'))+gallery(items)});
+    body:bio+updates+publications(p,items.find(item=>item.id==='t2'))+timeline(items)+gallery(items)});
 }

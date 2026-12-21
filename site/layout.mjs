@@ -31,7 +31,7 @@ export const socials = [
   ['Email','mailto:'+email],['Google Scholar',scholar],['GitHub',github],
   ['LinkedIn',linkedin],['YouTube','https://www.youtube.com/@azimotion2708']
 ];
-const nav = [['about','About'],['timeline','Connecting Dots'],['news','News'],['publications','Publications'],['portfolio','Projects']];
+const nav = [['about','About'],['news','News'],['publications','Publications'],['timeline','Connecting Dots'],['portfolio','Projects']];
 
 export function layout({title,description,url,body,photo='/media/portrait.webp',schema,extra=''}) {
   const home = url==='/';
@@ -53,10 +53,10 @@ export function layout({title,description,url,body,photo='/media/portrait.webp',
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <script type="module" src="/die.js?v=3"></script>
 <link rel="preload" href="/open-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=16">
+<link rel="stylesheet" href="/style.css?v=17">
 ${extra}
 ${schema?`<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c')}</script>`:''}
-${home?'<script type="module" src="/home.js?v=16"></script>':''}
+${home?'<script type="module" src="/home.js?v=17"></script>':''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
